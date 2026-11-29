@@ -45,9 +45,9 @@ the request; our module doubled the share that satisfied it, from 25% to 50% (47
 
 <figure>
   <img src="figures/pipeline_compact.svg" alt="Pipeline diagram"/>
-  <figcaption><strong>Where our module sits.</strong> <em>Solid</em> &mdash; ChatVis as published: the
+  <figcaption><strong>Where our module sits.</strong> <em>Grey and amber</em> &mdash; ChatVis as published: its
   repair loop is driven only by text on standard error, so a script that exits cleanly is never
-  revisited. <em>Dashed</em> &mdash; our addition: the export recorder captures what each frame actually
+  revisited. <em>Blue and green, dashed</em> &mdash; our addition: the export recorder captures what each frame actually
   showed, the validator compares it against the task specification, and a failed check becomes a repair
   instruction returned to the same LLM step, limited to three attempts with the best state kept. Both
   loops re-enter the agent at the same point; only ours can see a run that succeeded and is wrong.</figcaption>
