@@ -436,6 +436,23 @@ where the accuracy question actually lives. Tooling: `pilot/build_audit.py`.
 `per_run.csv` (all 108 runs), and `report/figures/fig_task02_A_vs_C.png`. The report's results section
 and the slide deck have both been rewritten onto n=3.
 
+**Human audit — result.** Two readers, 25 runs, judged independently from the contact sheets and the
+requirement alone. **Inter-reviewer agreement 20/20 (100%)** on the runs both scored; agreement with the
+validator 95% and 91%. Both disagreements were adjudicated against the run data rather than averaged:
+
+1. `checked/task01_r2` — validator passed it, both readers failed it, and **the readers are right**: all
+   checks pass but the slice is outside the camera frustum. A real false pass, landing exactly in the
+   geometry blind spot we had already measured. The injected-fault test could never have found this.
+2. `checked/task03_r3` — a reader passed it, validator failed it, and **the validator is right**: the
+   script applies the Gradient filter to the slice instead of the volume, so the out-of-plane derivative
+   terms are missing and the field is not the 3D vorticity magnitude. It looks correct, is labelled
+   correctly, and is wrong. Our own thesis, turned on our own evaluation.
+
+After adjudication the validator is wrong on 1 of 25 (96%), and C's 18/36 becomes 17/36 by
+human-adjudicated judgement. Also recorded: 7 of 50 judgements were `cannot_tell`, four of them
+"cannot distinguish the quantity at this size" — a limit of the 150-pixel contact sheets, not of the
+validator.
+
 ---
 
 ## Alignment with the proposal
@@ -470,7 +487,11 @@ instrumented.
 - [x] Human-audit package built (25 entries, 19 with images) — `vis_project/audit70b/`
 - [x] Report tables + figures generated from run data — `report/tables/`, `report/figures/`
 - [x] Report results section rewritten on n=3 (108 runs)
-- [ ] **Human audit judgements** (Rochit + Urvashi) — the evaluation that cannot be gamed
+- [x] **Human audit complete — 100% inter-reviewer agreement; validator correct on 24/25 after adjudication**
+- [x] Audit results written into report + experiment log
+- [x] All 12 task specifications and requirements recorded in `EXPERIMENT_LOG.md` §9.1
+- [x] Report rendered to print-ready `report/REPORT.html` (export to PDF from the browser)
+- [ ] B-short repeats 2 and 3 (Slurm 2974) — fold n=3 numbers in when they land
 - [x] **B-short probe (12 runs): prompt *bulk*, not the requirements, caused B's collapse** — folded into report + slides
 - [x] Slide deck moved to n=3; new `prompt-length` slide carries the B-short control
 - [ ] Report PDF (due 29 Nov ~23:00) · slide deck (before the talk)

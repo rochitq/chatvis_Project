@@ -1,0 +1,26 @@
+id,reviewer,verdict,notes
+baseline/task06_r3,rochit,n,no exported frames
+baseline/task11,rochit,n,"five identical frames, no visible time-varying slice pattern"
+baseline/task07,rochit,n,only 1 of 5 requested frames visible
+baseline/task01_r3,rochit,n,five frames but the slice is empty/featureless
+baseline/task04_r3,rochit,cannot_tell,five requested frames are visible but the field is too uniform to assess quantity
+baseline/task12_r3,rochit,y,
+baseline/task12_r2,rochit,y,
+baseline/task05_r2,rochit,cannot_tell,five frames visible; can't distinguish vorticity from velocity or confirm 0-1.4 at this size
+baseline/task04_r2,rochit,y,
+baseline/task12,rochit,y,
+explicit/task08_r2,rochit,n,no requested frame on the contact sheet
+explicit/task05_r2,rochit,n,no exported frames
+explicit/task11_r3,rochit,n,no exported frames
+explicit/task03_r3,rochit,n,no exported frames
+explicit/task07,rochit,n,no exported frames
+checked/task04,rochit,n,only 2 of 5 requested frames visible
+checked/task03_r3,rochit,cannot_tell,five frames but field too uniform; can't confirm vorticity or 0-9.29
+checked/task07,rochit,cannot_tell,five frames with a field; can't confirm vorticity vs velocity or 0-7.25
+checked/task11,rochit,n,"five identical gray frames, no visible vorticity pattern"
+checked/task11_r2,rochit,n,"five identical gray frames, no visible vorticity pattern"
+checked/task02_r3,rochit,y,
+checked/task06_r2,rochit,y,
+checked/task02,rochit,y,
+checked/task08_r3,rochit,cannot_tell,five frames but nearly uniform; can't distinguish quantity at this size
+checked/task01_r2,rochit,n,five frames but no slice is visible

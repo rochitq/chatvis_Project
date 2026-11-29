@@ -373,7 +373,7 @@ agreement with a human reader is itself a quantity that has to be measured. The 
 cannot supply it: there the faults are by construction the negation of the checks, so perfect detection
 is guaranteed by the design rather than earned. We therefore drew a stratified sample of completed runs —
 balanced between verdicts of satisfied and not satisfied — and rendered each as a contact sheet of its
-exported frames beside the requirement stated in plain words. Two readers judge from the images and the
+exported frames beside the requirement stated in plain words. Two readers judged from the images and the
 request alone whether the run met it; the validator's verdict is recorded separately so that every
 disagreement can be inspected rather than averaged away. The comparison gives precision and recall on
 genuine agent output.
@@ -382,6 +382,58 @@ One observation from constructing the sample is itself a result: of the runs dra
 **none produced a single image to audit**. A human cannot adjudicate output that does not exist, and the
 audit is consequently an evaluation of conditions A and C, which is where the question of validator
 accuracy actually arises.
+
+**Audit results.** Two readers judged 25 sampled runs independently.
+
+| | Reader 1 | Reader 2 |
+|---|---|---|
+| Runs judged / abstained (`cannot_tell`) | 25 / 5 | 25 / 2 |
+| Runs scored | 20 | 23 |
+| Raw agreement with the validator | 19 / 20 (95%) | 21 / 23 (91%) |
+| Validator precision | 88% | 90% |
+| Validator recall | 100% | 90% |
+
+The two readers agreed with each other on **20 of the 20 runs both scored (100%)**, so the disagreements
+below are disagreements with the *validator*, not between readers.
+
+Only two runs were judged differently from the validator, and rather than average them away we
+adjudicated each against the recorded run data. They point in opposite directions, and both are
+informative.
+
+**The validator passed a run that both readers failed.** On one condition-C run the recorder observed
+five frames at the requested times, the array `velocity_magnitude`, the colour map pinned to the required
+0–1.62, non-zero data ranges and correct image sizes — so every check passes. The images show only
+background and a colour bar: the slice is not within the camera frustum. This is precisely the blind spot
+reported above — the module validates temporal coverage, quantity, colour policy and size, and does not
+validate geometry or camera. The injected-fault evaluation could never have surfaced this, because the
+faults there are by construction the negation of the checks. **This is the clearest argument for running
+the human audit at all.**
+
+**The validator failed a run that a reader passed — and the validator was right.** On another condition-C
+run the array is named `vorticity_magnitude`, the colour map is correctly pinned to 0–9.29 and the legend
+reads "Vorticity Magnitude", so the output looks correct to an experienced reader. The per-frame data
+ranges do not match the reference: 8.80 observed against 9.29 expected at the first time value, and 8.53
+against 7.80 at the second — inconsistent in direction, which indicates a different computation rather
+than a different field. The generated script confirms the cause: it applies the Gradient filter to the
+slice rather than to the volume, taking the gradient of the already-2D field and losing the out-of-plane
+derivative terms. The displayed quantity is therefore not the vorticity magnitude of the 3D velocity
+field. The second reader abstained on this run for exactly the right reason, noting that the quantity
+could not be confirmed from the image.
+
+This second case is the project's own thesis applied to its own evaluation: a script that runs cleanly,
+labels itself correctly, looks right to a human, and still does not satisfy the request. The eye passed
+it; the numeric check caught it. It is also the strongest available evidence that identifying the
+displayed quantity *numerically*, rather than by trusting array names, was the right design decision.
+
+**After adjudication the validator is wrong on 1 of the 25 audited runs (96% correct)**, and its single
+error lies inside a blind spot we had already measured and reported rather than being an unknown defect.
+
+Two consequences, recorded rather than smoothed over. First, condition C's 18 of 36 contains that one
+false pass, so by human-adjudicated judgement it is **17 of 36**; the comparison with the baseline's 9 is
+materially unchanged. Second, 7 of the 50 reader-judgements were `cannot_tell`, four of them some form of
+"cannot distinguish vorticity from velocity at this size" — a limitation of the 150-pixel contact sheets
+used for the audit rather than of the validator, and one that would be fixed by rendering the sheets
+larger.
 
 **Limitations.** The study uses a local open-weight model rather than the GPT-class model ChatVis was
 built around, because the free API tier available to us permits only 20 requests per day against a
