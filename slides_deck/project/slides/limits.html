@@ -1,0 +1,20 @@
+<section id="limits" class="warm" data-transition="fade">
+<p class="eyebrow">LIMITS AND POSITIONING</p>
+<h2 class="title">What we are not claiming.</h2>
+<div class="cols">
+<div class="col">
+<h3>Scope of the checks</h3>
+<p>We validate temporal coverage, displayed quantity, colour policy and image size. We do <b>not</b> validate geometry or colour-map choice — three such faults went undetected by design.</p>
+<h3 style="margin-top:30px">Model dependence</h3>
+<p>The silent-failure rate is specific to <b>llama3.3:70b</b>. We used a local open-weight model because the free API tier available to us permits 20 requests a day against a requirement of more than a hundred.</p>
+</div>
+<div class="col">
+<h3>Against SciVisAgentBench</h3>
+<p>The closest contemporary work is outcome-based: a multimodal model judges the final image against ground truth, and the findings are not returned to the agent.</p>
+<p style="margin-top:22px">We differ in three ways — we instrument the run rather than compare images, we feed the verdict back into a repair loop, and our twelve specifications are entirely temporal, where time-varying data is roughly seven of its hundred cases.</p>
+<p style="margin-top:22px"><b>We do not claim a broader benchmark.</b> The claim is narrower: requirement-level validation of time-series output, obtained by runtime instrumentation, used to drive repair rather than only to score.</p>
+</div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Being explicit about what we did not build is what makes the rest credible. If asked why not just compare images: a colour range that drifts between frames is nearly invisible to an image metric, and a similarity score cannot tell you which requirement was violated.</aside>
+</section>

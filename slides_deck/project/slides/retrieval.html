@@ -1,0 +1,18 @@
+<section id="retrieval" class="dark" data-transition="fade">
+<p class="eyebrow">A SECONDARY FINDING</p>
+<h2 class="title">When retrieval lacks the operation, it does not abstain — it supplies a confident wrong neighbour.</h2>
+<div class="cols">
+<div class="col">
+<p>Our first full study produced almost nothing: of 65 runs, 4 executed and none complied. Rather than blame the model, we tallied the error signatures.</p>
+<div class="code"><p><span class="code-bad">NameError</span>: name <span class="code-bad">'XMLPVDReader'</span> is not defined</p><p class="code-note"># 66 occurrences · no such ParaView class exists</p></div>
+</div>
+<div class="col">
+<h3>Why</h3>
+<p>Of the agent’s 124 catalogued operations, <b>none opens a data file or a time series</b>. Asked to read a <b>.pvd</b> series, retrieval returns <b>XMLPolyDataReader</b> as the nearest neighbour and the model extrapolates a plausible name that does not exist.</p>
+<h3 style="margin-top:30px">Why the existing loop cannot recover</h3>
+<p><b>name ‘X’ is not defined</b> does not reveal the correct name. The loop exhausted all five attempts in most runs — failing on the very error class it was built to handle.</p>
+</div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Two points. First, the diagnostic method: we tallied signatures instead of concluding the model was weak, and that is what found a library gap rather than a capability limit. Second, we fixed it by adding five generic ParaView operations that name no dataset, time value, colour range, image size or file name from any task — and the same library serves all three conditions, so it cannot advantage ours.</aside>
+</section>

@@ -1,0 +1,39 @@
+{
+  "id": "task09",
+  "time_set": "sparse",
+  "times": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "quantity": "velocity_magnitude",
+  "color_policy": "fixed",
+  "files": [
+    "task09-t000.png",
+    "task09-t025.png",
+    "task09-t050.png",
+    "task09-t075.png",
+    "task09-t100.png"
+  ],
+  "color_range": [
+    0.0,
+    1.62
+  ],
+  "data_file": "vortex.pvd",
+  "image_size": [
+    800,
+    400
+  ],
+  "slice_origin": [
+    4.0,
+    0.0,
+    3.0
+  ],
+  "slice_normal": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

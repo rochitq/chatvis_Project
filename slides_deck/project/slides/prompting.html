@@ -1,0 +1,13 @@
+<section id="prompting" class="warm" data-transition="fade">
+<p class="eyebrow">THE OBVIOUS OBJECTION, MEASURED</p>
+<h2 class="title">Putting the requirements in the prompt made things worse.</h2>
+<div class="cards">
+<div class="card"><p class="num">0 / 36</p><h3>Compliance</h3><p>Condition B satisfied no run in the entire study. The baseline satisfied nine.</p></div>
+<div class="card"><p class="num">23 / 36</p><h3>Executed at all</h3><p>Down from 35 of 36 under the unmodified prompt.</p></div>
+<div class="card"><p class="num">4</p><h3>Images produced</h3><p>Four screenshots across the whole condition, against 134 for A and 141 for C.</p></div>
+</div>
+<p class="lede" style="font-size:30px">The cause is <b>context regurgitation</b>. The longer prompt pushes the model into reproducing its own snippet library instead of writing code: ten of B's scripts contain the library's example paths verbatim, against none in A or C. Mean script size doubles (3,730 bytes against 1,889); the largest reaches 16,628.</p>
+<p class="lede" style="font-size:30px"><b>This is why the gain in condition C is not something a better prompt would have delivered</b> — but it raises a question we had to answer before trusting it: is it the requirements, or the length? <b>Next slide.</b></p>
+<div class="pagenum"><p></p></div>
+<aside>This is the slide that defends the entire approach against the cheapest criticism. Because 0/36 looks like a broken harness, say that we checked: A and C prompts are byte-identical at 695 bytes, B differs only by the appended requirements block at 1279 bytes — same model, same retrieval, same ParaView. The copied examples arrive nested inside function bodies, so `import *` lands at non-module level and the script never compiles. Do not claim the SyntaxError itself is the mechanism — C hits comparable syntax failures, repairs them, and still produces 141 images. B's signature is the combination of bloat, verbatim leakage and no output. Do not let the audience leave on this slide believing requirements are harmful — the control that follows shows they are not.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="instrument" data-transition="fade">
+<p class="eyebrow">VERIFYING THE INSTRUMENT · NO MODEL INVOLVED</p>
+<h2 class="title">A perfect score here is the expected outcome, not a finding.</h2>
+<p class="lede" style="font-size:29px">Correct and deliberately faulty scripts, with ground truth known by construction. This is the deterministic equivalent of a unit test — it establishes only that the checks are implemented correctly.</p>
+<table>
+<tr><th width="46%">Measurement</th><th width="27%">Result</th><th width="27%">What it establishes</th></tr>
+<tr><td>False alarms, 12 correct scripts</td><td>0 of 12</td><td>Checks do not fire spuriously</td></tr>
+<tr><td>Detection, 66 faulty scripts</td><td>66 of 66</td><td>Checks fire when they should</td></tr>
+<tr><td>Feedback messages complete</td><td>66 of 66</td><td>Every verdict carries an instruction</td></tr>
+<tr class="hirow"><td><b>Faults outside our taxonomy</b></td><td><b>0 of 3 detected</b></td><td><b>The module’s real ceiling</b></td></tr>
+<tr class="hirow"><td><b>Colour error of 0.2–0.5%</b></td><td><b>Detected in half</b></td><td><b>The check has a threshold</b></td></tr>
+</table>
+<div class="pagenum"><p></p></div>
+<aside>Lead with the caveat, not the perfect score. A 100% detection rate against faults that are by construction the negation of our own checks proves implementation correctness and nothing more. The two highlighted rows are the honest part: a displaced slice plane, a reversed camera and a substituted colour map were never detected, because we wrote no checks for them. We validate temporal coverage, displayed quantity, colour policy and image size — not geometry or colour-map choice.</aside>
+</section>

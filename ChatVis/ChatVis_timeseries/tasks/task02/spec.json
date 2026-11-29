@@ -1,0 +1,36 @@
+{
+  "id": "task02",
+  "time_set": "early",
+  "times": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "quantity": "velocity_magnitude",
+  "color_policy": "automatic",
+  "files": [
+    "task02-t000.png",
+    "task02-t001.png",
+    "task02-t002.png",
+    "task02-t003.png",
+    "task02-t004.png"
+  ],
+  "color_range": null,
+  "data_file": "vortex.pvd",
+  "image_size": [
+    800,
+    400
+  ],
+  "slice_origin": [
+    4.0,
+    0.0,
+    3.0
+  ],
+  "slice_normal": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

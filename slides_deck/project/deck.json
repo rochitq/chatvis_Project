@@ -1,0 +1,46 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-29T08:40:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Validation and Repair of Time-Series Visualizations in ChatVis",
+  "order": [
+    "cover",
+    "problem",
+    "silent-example",
+    "why-blind",
+    "approach",
+    "quantity",
+    "design",
+    "instrument",
+    "results",
+    "headline",
+    "prompting",
+    "prompt-length",
+    "retrieval",
+    "capability",
+    "limits",
+    "team"
+  ],
+  "sections": {
+    "s1": { "description": "The failure mode: a script that runs cleanly and still does the wrong thing.", "start": "cover" },
+    "s2": { "description": "What we built: a recorder, a deterministic validator and a repair loop.", "start": "approach" },
+    "s3": { "description": "How we measured it: 12 tasks x 3 repeats under three conditions, with the instrument verified first.", "start": "design" },
+    "s4": { "description": "Results, secondary findings and the honest limits.", "start": "results" }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

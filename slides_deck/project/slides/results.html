@@ -1,0 +1,16 @@
+<section id="results" class="dark" data-transition="fade">
+<p class="eyebrow">MAIN RESULT · 12 TASKS × 3 REPEATS = 108 RUNS · llama3.3:70b</p>
+<h2 class="title">Three conditions, one model, one dataset.</h2>
+<table>
+<tr><th width="40%">&nbsp;</th><th width="20%">A · baseline</th><th width="20%">B · explicit</th><th width="20%">C · checked</th></tr>
+<tr><td>Executed without error</td><td>35 / 36</td><td>23 / 36</td><td>33 / 36</td></tr>
+<tr class="hirow"><td><b>Ran cleanly, failed a requirement</b></td><td><b>26 / 36</b></td><td><b>23 / 36</b></td><td><b>15 / 36</b></td></tr>
+<tr><td>Satisfied every requirement</td><td>9 / 36</td><td>0 / 36</td><td>18 / 36</td></tr>
+</table>
+<div class="cards">
+<div class="card step-accent"><p class="num">9 → 18</p><h3>What the module did</h3><p>Nine runs satisfied everything on first generation; nine more were repaired into compliance by the validation loop. The module exactly doubles compliance, 25% to 50%.</p></div>
+<div class="card"><p class="num">18</p><h3>What it could not do</h3><p>Eighteen runs still failed. Detection does not guarantee the model can act on the instruction.</p></div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Row two is the whole motivation, measured — and at three repeats it is a rate, not an anecdote: 72% of baseline runs exited status 0 and failed the request. The module's contribution is the 9 → 18, and half of condition C's successes come from repair rather than first generation. Be straightforward about the eighteen remaining failures — that is the module's ceiling and we report it rather than hiding it. All three repeats completed; the study is n=3, 108 runs. If asked about cost: C averages 3.4 model calls and 203 model-seconds per run against the baseline's 1.5 and 82.</aside>
+</section>

@@ -1,0 +1,4 @@
+Average EQPS over all time steps: 0.37948415332143537
+Average EQPS over first half of time steps: 0.20229504794621084
+Average EQPS over even numbered time steps: 0.37066994851963747
+Variance of EQPS over all time steps: 0.3700006425587027

@@ -1,0 +1,12 @@
+<section id="why-blind" class="dark" data-transition="fade">
+<p class="eyebrow">A QUESTION WE WERE ASKED, ANSWERED EXPERIMENTALLY</p>
+<h2 class="title">Does ChatVis already detect this?</h2>
+<p class="lede">The feedback on our proposal asked whether the existing repair loop would catch these failures — which decides whether the module is needed at all. We treated it as a question to measure, not to assume.</p>
+<div class="cards">
+<div class="card"><p class="num">stderr</p><h3>The only trigger</h3><p>The loop extracts error text from a failed run and re-prompts with it.</p></div>
+<div class="card"><p class="num">0</p><h3>Exit status of a silent failure</h3><p>No error text is produced, so the loop never executes.</p></div>
+<div class="card step-accent"><p class="num">72%</p><h3>Of baseline runs</h3><p>Exited cleanly, reported success, and failed a stated requirement.</p></div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Answer the question head-on: no, it does not, and the reason is structural rather than incidental. The loop is wired to stderr by design. If asked how confident we are, the 72% is 26 of 36 baseline runs, across three independent repeats (the full 108-run study).</aside>
+</section>

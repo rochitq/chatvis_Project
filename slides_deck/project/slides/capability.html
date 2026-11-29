@@ -1,0 +1,17 @@
+<section id="capability" data-transition="fade">
+<p class="eyebrow">A RESULT THAT CHANGES HOW THE PROBLEM SHOULD BE FRAMED</p>
+<h2 class="title">The failure mode an agent exhibits depends on the capability of its model.</h2>
+<div class="cols">
+<div class="col">
+<h3>qwen2.5-coder:32b — fails loudly</h3>
+<p>Across 65 runs, 4 executed without error and none complied. The failures were crashes, which ChatVis’s existing error loop already owns. Our module had almost nothing to act on and the hypothesis could not be tested at all.</p>
+</div>
+<div class="col">
+<h3>llama3.3:70b — fails quietly</h3>
+<p>The agent generates runnable ParaView code on the first attempt in most runs. The failures move from crashes to scripts that execute and do the wrong thing — and that is precisely the regime in which requirement checking matters.</p>
+</div>
+</div>
+<p class="lede" style="font-size:30px">A weak model is well served by ChatVis as published. <b>Reporting a silent-failure rate without naming the model would be meaningless</b> — which is why every number in this deck is tied to a specific model.</p>
+<div class="pagenum"><p></p></div>
+<aside>This started as an obstacle — the study simply would not run on the 32B model — and became one of the more interesting things we can say. It also sets up the limitation on the next slide: our rate is specific to llama3.3:70b and is not a property of ChatVis alone.</aside>
+</section>

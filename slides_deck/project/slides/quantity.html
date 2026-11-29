@@ -1,0 +1,17 @@
+<section id="quantity" data-transition="fade">
+<p class="eyebrow">THE HARDEST PART</p>
+<h2 class="title">Never trust the array’s name.</h2>
+<p class="lede">A generated script is arbitrary code, so the only reliable evidence of what it displayed is ParaView’s state at the moment each image is written. But the name of the coloured array does not identify the quantity: different pipelines legitimately produce arrays with the same name.</p>
+<div class="cols">
+<div class="col">
+<h3>What we do instead</h3>
+<p>We identify the displayed quantity <b>numerically</b> — by comparing the coloured scalar’s data range at that time against a reference range computed from the data itself.</p>
+</div>
+<div class="col">
+<h3>Why this matters for trust</h3>
+<p>An early version of the recorder misread ParaView’s string properties, which come back with surrounding quotes, and so inspected a vector component instead of its magnitude — reporting correct scripts as wrong. That is why we validated the validator against injected faults before trusting any agent result.</p>
+</div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>If there is one design decision to defend in questions, it is this one. Name-based identification would have been far simpler and would have produced confident, wrong answers. The bug we found in our own apparatus is worth mentioning openly — it is the reason the instrument-verification step exists.</aside>
+</section>

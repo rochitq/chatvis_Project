@@ -1,0 +1,56 @@
+path to pvpython C:\Program Files\ParaView 6.2.0\bin
+LLM provider: gemini model: gemini-3.8-flash
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 47/103 [00:00<00:00, 451.64it/s]Loading weights:  91%|█████████▏| 94/103 [00:00<00:00, 458.19it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 500.97it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+All ParaView operations stored in FAISS database.
+generated visualizations will be in C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/runs/baseline/vis 
+
+
+task time-varying in folder C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/ChatVis/ChatVis_agent/../ChatVis_benchmark/test_cases/canonical_visualizations/time-varying 
+
+Please generate a ParaView Python script for the following operations.
+Read the dataset in the file "can.ex2".
+View the data in the +Y direction.
+Color the data by the "EQPS" variable.
+Display the color bar legend.
+Play an animation through the time steps.
+Rescale the data range to last time step.
+Play the animation again.
+Apply a temporal interpolator filter to the dataset.
+Create a second render view to the right of the first.
+Link the two views.
+Play the animation simultaneously in both views.
+Save the animation of both views in the file "time-varying-video.avi"
+Print the average value of EQPS over all locations and all time steps.
+Print the average value of EQPS over all locations and the first half of the time steps.
+Print the average value of EQPS over all locations and the even numbered time steps.
+Print the variance of EQPS over all locations and all the time steps.
+
+
+
+
+
+generated code filename C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/runs/baseline/code/time-varying-full-prompt_1.py 
+
+Code Block 1 saved to C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/runs/baseline/code/time-varying-full-prompt_1.py
+
+Traceback (most recent call last):
+  File "C:\Users\Rochit Chandrakar\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 853, in move
+    os.rename(src, real_dst)
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/ChatVis/ChatVis_agent/../ChatVis_benchmark/test_cases/canonical_visualizations/time-varying\\time-varying-screenshot.png' -> 'C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/runs/baseline/vis\\time-varying-screenshot.png'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Rochit Chandrakar\OneDrive\Desktop\vis_project\ChatVis\ChatVis_agent\run_one.py", line 275, in <module>
+    run_single_test_case(test_case_path)
+  File "C:\Users\Rochit Chandrakar\OneDrive\Desktop\vis_project\ChatVis\ChatVis_agent\run_one.py", line 223, in run_single_test_case
+    shutil.move(os.path.join(source_folder, file_to_copy), os.path.join(eval_folder, file_to_copy))
+  File "C:\Users\Rochit Chandrakar\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 873, in move
+    copy_function(src, real_dst)
+  File "C:\Users\Rochit Chandrakar\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 448, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "C:\Users\Rochit Chandrakar\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 256, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:/Users/Rochit Chandrakar/OneDrive/Desktop/vis_project/ChatVis/ChatVis_agent/../ChatVis_benchmark/test_cases/canonical_visualizations/time-varying\\time-varying-screenshot.png'

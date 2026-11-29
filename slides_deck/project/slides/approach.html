@@ -1,0 +1,13 @@
+<section id="approach" class="dark" data-transition="fade">
+<p class="eyebrow">WHAT WE BUILT</p>
+<h2 class="title">Instrument the run, judge it against the request, turn the verdict into an instruction.</h2>
+<div class="flow">
+<div class="step"><h3>1 · Export recorder</h3><p>Wraps ParaView’s screenshot calls. For every image saved, records the animation time, the coloured array, the colour-map range, the array’s actual data range and the resolution — while running the generated script unmodified.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>2 · Deterministic validator</h3><p>Checks four requirements: temporal coverage, displayed quantity, colour policy and image size. No model is involved, so the verdict is reproducible.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-accent"><h3>3 · Repair loop</h3><p>Converts each failed check into a message naming the requirement, the observation and a concrete fix — then restates the original request and reruns. Three attempts.</p></div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Stress step three. A verdict is not actionable on its own; telling a model that the output is wrong achieves very little. The contribution is the conversion of a measurement into an instruction the agent can act on. Step one is what makes the whole thing possible — we observe ParaView's state rather than inspecting the script or the pixels.</aside>
+</section>

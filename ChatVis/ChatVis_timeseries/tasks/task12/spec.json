@@ -1,0 +1,36 @@
+{
+  "id": "task12",
+  "time_set": "sparse",
+  "times": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "quantity": "vorticity_magnitude",
+  "color_policy": "automatic",
+  "files": [
+    "task12-t000.png",
+    "task12-t025.png",
+    "task12-t050.png",
+    "task12-t075.png",
+    "task12-t100.png"
+  ],
+  "color_range": null,
+  "data_file": "vortex.pvd",
+  "image_size": [
+    800,
+    400
+  ],
+  "slice_origin": [
+    4.0,
+    0.0,
+    3.0
+  ],
+  "slice_normal": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

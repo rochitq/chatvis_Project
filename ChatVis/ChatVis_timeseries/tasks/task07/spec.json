@@ -1,0 +1,39 @@
+{
+  "id": "task07",
+  "time_set": "middle",
+  "times": [
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "quantity": "vorticity_magnitude",
+  "color_policy": "fixed",
+  "files": [
+    "task07-t045.png",
+    "task07-t046.png",
+    "task07-t047.png",
+    "task07-t048.png",
+    "task07-t049.png"
+  ],
+  "color_range": [
+    0.0,
+    7.25
+  ],
+  "data_file": "vortex.pvd",
+  "image_size": [
+    800,
+    400
+  ],
+  "slice_origin": [
+    4.0,
+    0.0,
+    3.0
+  ],
+  "slice_normal": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

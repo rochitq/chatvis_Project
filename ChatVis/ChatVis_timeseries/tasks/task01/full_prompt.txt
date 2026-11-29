@@ -1,0 +1,10 @@
+Please generate a ParaView Python script for the following operations.
+Read the time series in the file "vortex.pvd". It has a 3D vector point array named "velocity".
+The time values in the file are time-step indices.
+Create a slice with a plane at origin (4, 0, 3) and normal (0, 0, 1).
+Color the slice by the magnitude of the "velocity" vector.
+View the slice in the +Z direction.
+Display the color bar legend.
+Use the same fixed color range 0 to 1.62 for every image.
+Save a screenshot of size 800 x 400 for each of the time values 0, 1, 2, 3, 4, in that order.
+Name the screenshots "task01-t000.png", "task01-t001.png", "task01-t002.png", "task01-t003.png", "task01-t004.png", respectively.

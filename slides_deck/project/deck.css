@@ -1,0 +1,264 @@
+body {
+  --ink: #121A24;
+  --ink-soft: #1D2A38;
+  --paper: #F7F6F2;
+  --paper-warm: #EDEAE2;
+  --amber: #D98324;
+  --amber-deep: #A35F14;
+  --teal: #4FB3C8;
+  --teal-deep: #1B6273;
+  --body-light: #4A5568;
+  --body-dark: #B6C7D1;
+  --rule-light: #D5D1C7;
+  --rule-dark: #2E3F4F;
+
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 32px;
+  color: var(--body-light);
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  counter-increment: page;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  color: var(--ink);
+  margin: 0;
+}
+
+p { margin: 0; }
+
+/* ---------- tone variants ---------- */
+
+.dark { background: var(--ink); }
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+.dark p, .dark li { color: var(--body-dark); }
+
+.warm { background: var(--paper-warm); }
+
+.statement { background: var(--amber); }
+.statement h2 { color: #2A1A06; }
+.statement p { color: #3D2A10; }
+
+/* ---------- shared pieces ---------- */
+
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--amber-deep);
+  margin-bottom: 28px;
+}
+
+.dark .eyebrow { color: var(--teal); }
+
+.title { font-size: 72px; line-height: 1.1; }
+
+.lede {
+  font-size: 32px;
+  line-height: 1.5;
+  max-width: 1400px;
+  margin-top: 36px;
+}
+
+.foot {
+  position: absolute;
+  left: 128px;
+  top: 920px;
+  width: 1664px;
+  font-size: 24px;
+  color: #8A8577;
+}
+
+.dark .foot { color: #6C7F8D; }
+
+.pagenum {
+  position: absolute;
+  left: 1664px;
+  top: 920px;
+  width: 128px;
+  font-size: 24px;
+  text-align: right;
+  color: #8A8577;
+}
+
+.dark .pagenum { color: #6C7F8D; }
+
+.pagenum p::after { content: counter(page); }
+
+/* ---------- cover ---------- */
+
+.cover-rule {
+  width: 180px;
+  height: 8px;
+  background: var(--amber);
+  margin-bottom: 48px;
+}
+
+.cover-title {
+  font-size: 96px;
+  line-height: 1.08;
+  max-width: 1560px;
+}
+
+.cover-sub {
+  font-size: 36px;
+  line-height: 1.45;
+  margin-top: 44px;
+  max-width: 1400px;
+}
+
+.cover-names {
+  position: absolute;
+  left: 128px;
+  top: 880px;
+  width: 1664px;
+  font-size: 28px;
+  color: var(--body-dark);
+}
+
+/* ---------- cards ---------- */
+
+.cards {
+  display: flex;
+  gap: 36px;
+  margin-top: 56px;
+}
+
+.card {
+  flex: 1;
+  background: var(--paper);
+  border: 2px solid var(--rule-light);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.dark .card {
+  background: var(--ink-soft);
+  border-color: var(--rule-dark);
+}
+
+.card h3 {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.card p { font-size: 26px; line-height: 1.5; }
+
+.card .num {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.dark .card .num { color: var(--teal); }
+
+/* ---------- big number ---------- */
+
+.bignum {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 300px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.bigcap {
+  font-size: 40px;
+  line-height: 1.45;
+  max-width: 1500px;
+  margin-top: 32px;
+}
+
+/* ---------- tables ---------- */
+
+table {
+  width: 1664px;
+  margin-top: 48px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  color: var(--body-light);
+}
+
+.dark table { color: var(--body-dark); }
+
+th { padding: 18px 20px; }
+td { padding: 18px 20px; }
+
+.hirow { background: #F2E3CC; }
+
+/* ---------- code ---------- */
+
+.code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 27px;
+  line-height: 1.55;
+  background: var(--ink);
+  color: #CFE3EA;
+  border-radius: 14px;
+  padding: 34px 38px;
+  margin-top: 36px;
+}
+
+.code-bad { color: #F0A860; }
+.code-note { color: #7E93A1; }
+
+/* ---------- two-column ---------- */
+
+.cols {
+  display: flex;
+  gap: 72px;
+  margin-top: 52px;
+}
+
+.col { flex: 1; }
+
+.col h3 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.col p { font-size: 28px; line-height: 1.55; }
+
+ul { margin: 24px 0 0 0; padding-left: 34px; }
+
+li {
+  font-size: 29px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* ---------- pipeline diagram ---------- */
+
+.flow {
+  display: flex;
+  gap: 24px;
+  margin-top: 64px;
+  align-items: center;
+}
+
+.step {
+  flex: 1;
+  background: var(--ink-soft);
+  border: 2px solid var(--rule-dark);
+  border-radius: 14px;
+  padding: 32px 26px;
+}
+
+.step h3 {
+  font-size: 28px;
+  color: var(--paper);
+  margin-bottom: 14px;
+}
+
+.step p { font-size: 24px; line-height: 1.45; color: var(--body-dark); }
+
+.step-accent { border-color: var(--teal); }
+
+.arrow { width: 54px; height: 28px; color: var(--teal); }

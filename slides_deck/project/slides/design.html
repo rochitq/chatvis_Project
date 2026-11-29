@@ -1,0 +1,22 @@
+<section id="design" class="warm" data-transition="fade">
+<p class="eyebrow">EXPERIMENTAL DESIGN</p>
+<h2 class="title">Twelve tasks, three repeats, three conditions, one controlled difference.</h2>
+<div class="cols">
+<div class="col">
+<h3>The tasks</h3>
+<p>A 3×2×2 design over time selection, displayed quantity and colour policy, on the Vortex Street dataset. Constant slice, camera, image size and file naming. Each task is run three times per condition, giving 108 runs. Sparse-step tasks are built to fail for a script that selects time steps by position rather than by value.</p>
+</div>
+<div class="col">
+<h3>The conditions</h3>
+<ul>
+<li><b>A · baseline</b> — ChatVis exactly as published.</li>
+<li><b>B · explicit</b> — the requirements added to the prompt as instructions. Tests whether wording alone is enough.</li>
+<li><b>C · checked</b> — baseline plus our module, with a prompt <b>byte-identical to A</b>.</li>
+<li><b>B-short</b> — a control added after the study: the same requirements as B, compressed to one line. Separates the requirements from the prompt bulk.</li>
+</ul>
+</div>
+</div>
+<p class="lede" style="font-size:30px">Because A and C share a prompt exactly, any difference between them is attributable to the module and not to clearer phrasing. Condition B exists so that the obvious objection — “better prompting would have fixed it” — is measured rather than argued.</p>
+<div class="pagenum"><p></p></div>
+<aside>The byte-identical prompt between A and C is the methodological point to make slowly. Without it, a sceptic can always say our gains came from wording. Condition B is the pre-registered answer to the reviewer who thinks prompt engineering is sufficient.</aside>
+</section>

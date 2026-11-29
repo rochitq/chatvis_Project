@@ -1,0 +1,20 @@
+<section id="silent-example" class="warm" data-transition="fade">
+<p class="eyebrow">OBSERVED IN OUR OWN RUNS</p>
+<h2 class="title">Five correctly named images. All of them blank.</h2>
+<div class="cols">
+<div class="col">
+<p>The agent chose the wrong reader class — and the wrong capitalisation of the file name. ParaView builds reader proxies lazily, so neither mistake raised an exception.</p>
+<div class="code"><p><span class="code-bad">XMLPolyDataReader</span>(FileName=[<span class="code-bad">'Vortex.pvd'</span>])</p><p class="code-note"># exit status 0 · no stderr · 5 PNGs written</p></div>
+</div>
+<div class="col">
+<h3>What the run reported</h3>
+<p>Success. Five screenshots, correct file names, correct 800×400 resolution.</p>
+<h3 style="margin-top:34px">What was on screen</h3>
+<p>Nothing. The pipeline was empty; the array being coloured held no values at any frame.</p>
+<h3 style="margin-top:34px">What we do</h3>
+<p>Reject the run — the coloured array carried no data — and tell the agent to open the file with <b>OpenDataFile</b> rather than naming a reader class.</p>
+</div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>This is the single most convincing slide for the motivation. It is a real run from our study, not a constructed example. ChatVis has literally nothing to react to here: no exception, no stderr text, correct file names and correct resolution. Only an inspection of what ParaView actually had on screen reveals it.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="problem" data-transition="fade">
+<p class="eyebrow">THE PROBLEM</p>
+<h2 class="title">ChatVis repairs crashes. Nothing repairs a script that works and is wrong.</h2>
+<p class="lede">ChatVis turns a request into a ParaView script and re-prompts the model whenever that script raises an error. The loop is driven entirely by text on standard error — so a run that exits with status 0 is treated as a success, whatever it actually produced.</p>
+<div class="cards">
+<div class="card"><h3>Too few frames</h3><p>Five time steps requested, four exported. No error.</p></div>
+<div class="card"><h3>Wrong quantity</h3><p>Coloured by pressure when vorticity was asked for. No error.</p></div>
+<div class="card"><h3>Drifting colour range</h3><p>Rescales per frame, so one colour means different values in different images — the frames cannot be compared over time.</p></div>
+</div>
+<div class="pagenum"><p></p></div>
+<aside>Emphasise that these are not exotic. Each is a requirement the user stated explicitly in the prompt, and each produces a clean exit. The third one is the subtlest and the most damaging for a time series, because the output looks entirely plausible until you try to compare two frames.</aside>
+</section>

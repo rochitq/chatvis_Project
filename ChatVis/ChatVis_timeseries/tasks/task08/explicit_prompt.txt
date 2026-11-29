@@ -1,0 +1,17 @@
+Please generate a ParaView Python script for the following operations.
+Read the time series in the file "vortex.pvd". It has a 3D vector point array named "velocity".
+The time values in the file are time-step indices.
+Create a slice with a plane at origin (4, 0, 3) and normal (0, 0, 1).
+Compute the vorticity of the "velocity" vector with the Gradient filter.
+Color the slice by the magnitude of the vorticity.
+View the slice in the +Z direction.
+Display the color bar legend.
+The color range may be chosen automatically for each image.
+Save a screenshot of size 800 x 400 for each of the time values 45, 46, 47, 48, 49, in that order.
+Name the screenshots "task08-t045.png", "task08-t046.png", "task08-t047.png", "task08-t048.png", "task08-t049.png", respectively.
+Requirements to check:
+Set the animation time to each listed time value before saving its screenshot; do not skip any listed value and do not use any other value.
+Save exactly 5 screenshots, one per listed time value, using the file names given above.
+Every screenshot must show the requested quantity and must not show a different variable.
+Automatic rescaling of the color range for each time value is allowed.
+After saving, print the list of time values used and the list of files written.
