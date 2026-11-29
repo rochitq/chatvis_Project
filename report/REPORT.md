@@ -297,17 +297,21 @@ otherwise identical in model, retrieval library, ParaView version and harness.
 | | A `baseline` | B `explicit` | B-short | C `checked` |
 |---|---|---|---|---|
 | Prompt size (bytes) | 695 | 1279 | 903 | 695 |
-| Mean generated script (bytes) | 1889 | **3730** | 1910 | 2166 |
+| Mean generated script (bytes) | 1889 | **3730** | 1825 | 2166 |
 | Largest generated script (bytes) | 3945 | **16628** | 2847 | 5452 |
 | Scripts reproducing snippet-library examples | 0 | **10** | **0** | 0 |
 | Error logs containing `SyntaxError` | 0 | 7 | **0** | 6 |
-| Executed without error | 97% | **64%** | **92%** | 92% |
-| Satisfied every requirement | 25% | **0%** | 33% | 50% |
+| Screenshots produced across the condition | 134 | **4** | **134** | 141 |
+| Executed without error | 97% | **64%** | **94%** | 92% |
+| Satisfied every requirement | 25% | **0%** | 28% | 50% |
 
-B-short behaves like the baseline rather than like B. Mean script size returns to the baseline's
-(1910 bytes against 1889), the snippet-library leakage disappears completely, not a single script fails
-to compile, and execution recovers from 64% to 92%. The pathology that destroyed condition B is absent
-when the same information is delivered in one line instead of six.
+B-short is run at the same three repeats as the other conditions, and at equal sample size it is
+indistinguishable from the baseline on every axis we measure: 10 of 36 runs satisfied against the
+baseline's 9, exactly 134 screenshots produced in both, mean script size 1825 bytes against 1889, and a
+failed-check profile of 11/26/7/11 against the baseline's 14/27/10/12. The snippet-library leakage
+disappears completely, not a single script fails to compile, and execution recovers from 64% to 94%.
+The pathology that destroyed condition B is simply absent when the same information is delivered in one
+line instead of six.
 
 The conclusion is therefore narrower and more useful than "requirements do not help". The requirements
 themselves are innocent; **the bulk of the prompt is what triggers the regurgitation**. Past some length
@@ -320,11 +324,11 @@ This does not weaken the argument for condition C — it sharpens it. C attaches
 the *verdict* rather than to the prompt, and so obtains the benefit without paying any prompt-length
 cost at all: C's prompt is byte-identical to the baseline's.
 
-**Sample size.** A, B and C are each three repeats (36 runs). B-short is a single repeat (12 runs), run
-as a diagnostic probe once the main study had completed. Its 33% against the baseline's 25% is well
-within noise at that size and we do not claim B-short improves on the baseline. What is not within noise
-is the disappearance of the pathology: coverage and size failures fall from 36 of 36 under B to 1 of 12
-under B-short, and library leakage from ten scripts to none.
+**Sample size.** All four conditions are three repeats of twelve tasks. B-short began as a single-repeat
+diagnostic probe and was extended to the full three repeats once the main study had finished, so the
+comparison above is like for like. We do not claim B-short improves on the baseline — 10 of 36 against
+9 of 36 is noise. The claim is the opposite and stronger: it is *the same* as the baseline, which is
+precisely what identifies prompt length rather than the requirements as the cause of B's collapse.
 
 **Per-task results.** Compliance is not uniform across tasks, and reporting the aggregate alone would
 hide that:
@@ -350,10 +354,12 @@ keep-best guard exists to limit and does not entirely eliminate. Two tasks (task
 satisfied under any condition; both require vorticity via the Gradient filter together with a fixed
 colour range, the hardest combination in the set.
 
-Figure `figures/fig_task02_A_vs_C.png` shows the effect directly. On task02 the baseline writes five
-correctly named, correctly sized images of an essentially empty slice carrying a 0–1 legend, and reports
-success; condition C, after one repair, produces the vortex street at the required 0–1.62 range. The two
-rows differ only in whether the run was checked.
+Figure `figures/fig_task02_A_vs_C.png` shows the effect directly. On task02 — velocity magnitude with
+the colour range free to rescale per frame — the baseline writes five correctly named, correctly sized
+images of an essentially empty slice and reports success, failing the *variable* check because the
+coloured scalar's data range does not match the reference. Condition C, from a byte-identical prompt, is
+failed on the same check, repaired once, and produces the vortex street. The two rows differ only in
+whether the run was checked.
 **Model capability is a precondition for measuring the effect at all.** We ran the study first with
 `qwen2.5-coder:32b`. With that model the agent rarely produced a script that executed: across 65 runs,
 4 executed without error and none satisfied its requirements, and over a later two-task comparison under
@@ -468,12 +474,10 @@ Turning a measurement into an instruction the agent can act on is the substance 
 
 ## Responsibilities of individual team members
 
-[TO BE CONFIRMED BY THE TEAM — suggested split below.]
+**Rochit Chandrakar** — task design and the 12 specifications; reference colour-range computation;
+validator checks and tolerances; fault injector and the evaluation harnesses; results analysis; report
+and presentation; audit reader 1.
 
-**Rochit Chandrakar** — ChatVis reproduction and cross-platform fixes; compute environment (headless
+**Urvashi Bansal** — ChatVis reproduction and cross-platform fixes; compute environment (headless
 ParaView, job scheduling across two clusters, model serving); dataset acquisition and the AmiraMesh
-conversion pipeline; export recorder; experiment execution.
-
-**Urvashi Bansal** — task design and the 12 specifications; reference colour-range computation; validator
-checks and tolerances; fault injector and the validator evaluation harness; results analysis; report and
-presentation.
+conversion pipeline; export recorder; experiment execution; audit reader 2.

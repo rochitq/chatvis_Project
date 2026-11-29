@@ -491,7 +491,9 @@ instrumented.
 - [x] Audit results written into report + experiment log
 - [x] All 12 task specifications and requirements recorded in `EXPERIMENT_LOG.md` §9.1
 - [x] Report rendered to print-ready `report/REPORT.html` (export to PDF from the browser)
-- [ ] B-short repeats 2 and 3 (Slurm 2974) — fold n=3 numbers in when they land
+- [x] **B-short extended to n=3 (36 runs): indistinguishable from the baseline, confirming prompt bulk as B's cause**
+- [x] Fixed a factual error: task02 has an automatic colour range, so no "required 0-1.62" applies to it
+- [x] Author responsibilities aligned with the one-page report
 - [x] **B-short probe (12 runs): prompt *bulk*, not the requirements, caused B's collapse** — folded into report + slides
 - [x] Slide deck moved to n=3; new `prompt-length` slide carries the B-short control
 - [ ] Report PDF (due 29 Nov ~23:00) · slide deck (before the talk)

@@ -364,7 +364,7 @@ Recorded for accuracy: `SyntaxError` is **not** unique to B (B 7 error logs, C 6
 comparable syntax failures, repairs them, and still produces 141 images against B's 4. B's signature is
 the *combination* of bloat, verbatim leakage and absent output — not the syntax error alone.
 
-### 8.8 B-short — separating the requirements from the prompt bulk
+### 8.8 B-short — separating the requirements from the prompt bulk (n=3)
 
 "Requirements make the model worse" admits two readings — requirements are harmful, or *this much extra
 prompt* is — and they give opposite advice to anyone building on this. Condition `explicit_short` carries
@@ -374,19 +374,28 @@ identical. Code in `snap6`; `snap5` left untouched because the main study ran fr
 | | A `baseline` | B `explicit` | B-short | C `checked` |
 |---|---|---|---|---|
 | Prompt size (bytes) | 695 | 1279 | 903 | 695 |
-| Mean generated script (bytes) | 1889 | 3730 | **1910** | 2166 |
+| Mean generated script (bytes) | 1889 | 3730 | **1825** | 2166 |
 | Largest generated script (bytes) | 3945 | 16628 | **2847** | 5452 |
 | Scripts copying the snippet library | 0 | 10 | **0** | 0 |
 | Error logs with `SyntaxError` | 0 | 7 | **0** | 6 |
-| Executed without error | 97% | 64% | **92%** | 92% |
-| Satisfied every requirement | 25% | 0% | 33% | 50% |
+| Screenshots produced | 134 | 4 | **134** | 141 |
+| Executed without error | 97% | 64% | **94%** | 92% |
+| Satisfied every requirement | 25% | 0% | 28% | 50% |
+| Failed checks (cov/var/col/size) | 14/27/10/12 | 36/36/18/36 | **11/26/7/11** | 9/18/6/9 |
 
-Every symptom of B disappears. **The finding is therefore about prompt length, not about stating
-requirements.** This strengthens the case for C rather than weakening it: C attaches the requirements to
-the *verdict* instead of the prompt, so it pays no prompt-length cost — its prompt is byte-identical to
-the baseline's.
+At equal sample size B-short is **indistinguishable from the baseline on every axis**: 10/36 satisfied
+against 9/36, exactly 134 screenshots in both, mean script size 1825 against 1889, failed-check profile
+11/26/7/11 against 14/27/10/12. Every symptom of B is absent.
 
-First repeat: Slurm 2973, 12 runs, 26 minutes. Repeats 2 and 3: Slurm 2974, bringing B-short to n=3.
+**The finding is therefore about prompt length, not about stating requirements.** This strengthens the
+case for C rather than weakening it: C attaches the requirements to the *verdict* instead of the prompt,
+so it pays no prompt-length cost — its prompt is byte-identical to the baseline's.
+
+We do not claim B-short beats the baseline; 10/36 against 9/36 is noise. The claim is stronger and
+simpler: it is *the same* as the baseline, which is what isolates prompt bulk as the cause of B.
+
+Runs: Slurm 2973 (repeat 1, 12 runs, 26 min) and Slurm 2974 (repeats 2-3, 24 runs, ~42 min), both
+against the 70B server under PBS 3660.
 
 ### 8.9 Human audit — the evaluation that cannot be gamed
 

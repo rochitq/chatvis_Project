@@ -4,12 +4,13 @@
 <table>
 <tr><th width="40%">&nbsp;</th><th width="15%">A · baseline</th><th width="15%">B · explicit</th><th width="15%">B-short</th><th width="15%">C · checked</th></tr>
 <tr><td>Prompt size (bytes)</td><td>695</td><td>1279</td><td>903</td><td>695</td></tr>
-<tr><td>Mean generated script (bytes)</td><td>1889</td><td>3730</td><td>1910</td><td>2166</td></tr>
+<tr><td>Mean generated script (bytes)</td><td>1889</td><td>3730</td><td>1825</td><td>2166</td></tr>
 <tr class="hirow"><td><b>Scripts copying the snippet library</b></td><td><b>0</b></td><td><b>10</b></td><td><b>0</b></td><td><b>0</b></td></tr>
-<tr><td>Executed without error</td><td>97%</td><td>64%</td><td>92%</td><td>92%</td></tr>
+<tr><td>Executed without error</td><td>97%</td><td>64%</td><td>94%</td><td>92%</td></tr>
+<tr><td>Screenshots produced</td><td>134</td><td>4</td><td>134</td><td>141</td></tr>
 </table>
-<p class="lede" style="font-size:30px">B-short carries <b>the same requirements as B</b>, compressed to a single line. Script size returns to baseline, the library leakage vanishes entirely, no script fails to compile, and execution recovers from 64% to 92%.</p>
+<p class="lede" style="font-size:30px">B-short carries <b>the same requirements as B</b>, compressed to a single line, and is run at the same three repeats. At equal sample size it is <b>indistinguishable from the baseline</b>: 10 of 36 satisfied against 9, exactly 134 screenshots in both, no library leakage, no compile failures.</p>
 <p class="lede" style="font-size:30px"><b>Condition C attaches the requirements to the verdict instead of the prompt — and so pays no prompt-length cost at all.</b></p>
 <div class="pagenum"><p></p></div>
-<aside>This is the slide that keeps us honest. "Stating requirements makes the model worse" has two readings — requirements are harmful, or this much extra prompt is — and they give opposite advice to anyone building on the work, so we ran the distinguishing experiment rather than picking the flattering reading. The answer is prompt bulk. Say clearly that B-short is a single repeat of 12 runs against n=3 elsewhere: its 33% compliance against the baseline's 25% is within noise and we do not claim an improvement. What is outside noise is the pathology disappearing — coverage and size failures from 36 of 36 down to 1 of 12, leakage from ten scripts to none.</aside>
+<aside>This is the slide that keeps us honest. "Stating requirements makes the model worse" has two readings — requirements are harmful, or this much extra prompt is — and they give opposite advice to anyone building on the work, so we ran the distinguishing experiment rather than picking the flattering reading. The answer is prompt bulk. B-short was extended to the full three repeats, so this is like for like. Do not claim B-short beats the baseline — 10 of 36 against 9 of 36 is noise. The claim is stronger than that: it is the <i>same</i> as the baseline, which is exactly what identifies prompt length rather than the requirements as the cause.</aside>
 </section>
