@@ -7,6 +7,4 @@ ChatVis_agent/metadata_lookup.pkl
 .env
 **/generated_*
 
-# local project notes (not shared)
-WALKTHROUGH.md
-EXPERIMENT_LOG.md
+# project notes - deliberately published in this repo (WALKTHROUGH.md, EXPERIMENT_LOG.md)
