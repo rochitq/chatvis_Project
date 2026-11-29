@@ -33,7 +33,7 @@ not return its verdict to the agent; we instrument the run instead, and use the 
 - Implemented the **feedback generator and repair loop** (condition C): a failed check becomes a message naming the requirement, the observation, the concrete fix and the restated request, capped at three attempts, keeping the best state so a repair cannot regress a run.
 - Built a fault injector (6 fault classes) and three model-free evaluation harnesses: validator accuracy, robustness (sensitivity threshold, out-of-taxonomy faults, false alarms on alternative correct styles), and feedback-message coverage.
 - Diagnosed a gap in the agent's retrieval library — none of its 124 operations opens a data file or time series — and added five generic ParaView operations shared identically by all conditions.
-- Ran the full three-condition study: 12 tasks x 3 repeats x 3 conditions = **108 runs** on `llama3.3:70b`, plus a 12-run `B-short` control; all tables and figures are generated from the per-run JSON rather than transcribed.
+- Ran the full three-condition study: 12 tasks x 3 repeats x 3 conditions = **108 runs** on `llama3.3:70b`, plus a 36-run `B-short` control at the same three repeats; all tables and figures are generated from the per-run JSON rather than transcribed.
 - Built and completed a **human audit**: 25 stratified runs rendered as contact sheets and judged by two readers independently of the validator.
 
 ### Results and evaluation
@@ -66,19 +66,21 @@ evaluation: a run a reader passed was correctly failed by the validator because 
 been applied to the slice rather than the volume — it looked right and was wrong. **Condition B is an
 informative negative**: stating requirements in the prompt improved nothing and degraded execution,
 because the longer prompt pushed the model into reproducing snippet-library examples verbatim (10
-scripts, against 0 in A and C). The `B-short` control carries the same requirements in one line and
-behaves like the baseline, so the finding is that *prompt bulk*, not the requirements, triggers
-regurgitation — which sharpens the case for C, since C attaches requirements to the verdict and pays no
+scripts, against 0 in A and C). The `B-short` control carries the same requirements in one line and, at
+equal sample size, is indistinguishable from the baseline (10/36 satisfied against 9/36, 134 screenshots
+in both), so the finding is that *prompt bulk*, not the requirements, triggers regurgitation — which sharpens the case for C, since C attaches requirements to the verdict and pays no
 prompt-length cost. **Limitations**: one dataset and one task family; a local open-weight model rather
 than a GPT-class one, forced by a 20-request-per-day free API quota; and a three-attempt repair budget,
 so 50% reflects the budget as much as the method.
 
-![Task 02 under conditions A and C, five exported frames per row. The baseline row is empty apart from a 0-1 colour bar; the checked row shows the vortex street with the colour map pinned to 0-1.62.](figures/fig_task02_A_vs_C.png)
+![Task 02 under conditions A and C, five exported frames per row. The baseline row is empty apart from a colour bar; the checked row shows the vortex street.](figures/fig_task02_A_vs_C.png)
 
-**The silent failure, and the repair.** Task 02, five exported frames per row. *Top* — condition A exits
-with status 0 and writes five correctly named, correctly sized images of an empty slice legended 0–1;
-ChatVis reports success. *Bottom* — condition C, from a byte-identical prompt, is failed on `variable`,
-repaired once, and produces the vortex street at the required 0–1.62 range.
+**The silent failure, and the repair.** Task 02 — velocity magnitude, colour range free to rescale per
+frame — five exported frames per row. *Top* — condition A exits with status 0 and writes five correctly
+named, correctly sized images of an empty slice; ChatVis reports success, and the run is caught only by
+the `variable` check, because the coloured scalar's data range does not match the reference. *Bottom* —
+condition C, from a byte-identical prompt, is failed on the same check, repaired once, and produces the
+vortex street.
 
 ### Discussion
 
