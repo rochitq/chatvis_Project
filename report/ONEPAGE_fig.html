@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<title>Validation and Repair of Time-Series Visualizations in ChatVis</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 9mm 10mm 7mm 10mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Lato, Calibri, 'Segoe UI', sans-serif; font-size: 6.5pt;
+         line-height: 1.24; color: #111; margin: 0; }
+  h1 { font-size: 15.5pt; line-height: 1.12; margin: 0 0 2pt; font-weight: 700; }
+  .byline { font-style: italic; font-size: 8pt; color: #333; margin: 0 0 5pt; }
+  .abstract { font-size: 6.7pt; line-height: 1.3; margin: 0 0 5pt;
+              padding-bottom: 4pt; border-bottom: .6pt solid #999; }
+  h2 { font-size: 8pt; margin: 7pt 0 2.5pt; font-weight: 700; }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 3pt; text-align: justify; hyphens: auto; font-size: 6.1pt; line-height: 1.26; }
+  ul { margin: 0 0 4pt; padding-left: 8pt; }
+  li { margin-bottom: 1.4pt; text-align: justify; font-size: 5.95pt; line-height: 1.24; }
+  code, .tt { font-family: Consolas, 'Courier New', monospace; font-size: .92em; }
+  .cols { column-count: 2; column-gap: 6mm; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 4pt; font-size: 6.2pt; }
+  th, td { padding: 2pt 3pt; border-bottom: .5pt solid #bbb; text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-top: .8pt solid #333; border-bottom: .8pt solid #333; font-weight: 700; }
+  tbody tr:last-child td { border-bottom: .8pt solid #333; }
+  figure { column-span: all; margin: 3pt 0 5pt; break-inside: avoid; }
+  figure img { width: 80%; display: block; margin: 0 auto; }
+  figcaption { font-size: 6.2pt; line-height: 1.28; color: #222; margin-top: 3pt;
+               text-align: justify; }
+  .refs { font-size: 5.7pt; line-height: 1.24; padding-left: 10pt; margin: 0; }
+  .refs li { margin-bottom: 1.6pt; }
+  .foot { column-span: all; text-align: center; font-size: 6.2pt; color: #666;
+          margin-top: 6pt; padding-top: 4pt; border-top: .4pt solid #bbb; }
+</style></head>
+<body>
+
+<h1>Validation and Repair of Time-Series Visualizations in ChatVis</h1>
+<p class="byline">Prepared by Rochit Chandrakar and Urvashi Bansal</p>
+<p class="abstract">ChatVis repairs a generated ParaView script only when that script crashes. We built a
+module that records what each exported frame actually showed, checks it against the request, and feeds
+specific failures back to the agent. Across 108 runs, 72% of baseline runs reported success while failing
+the request; our module doubled the share that satisfied it, from 25% to 50% (47% after the human audit adjudicated one false pass).</p>
+
+<div class="cols">
+
+<figure>
+  <img src="figures/pipeline_compact.svg" alt="Pipeline diagram"/>
+  <figcaption><strong>Where our module sits.</strong> <em>Solid</em> &mdash; ChatVis as published: the
+  repair loop is driven only by text on standard error, so a script that exits cleanly is never
+  revisited. <em>Dashed</em> &mdash; our addition: the export recorder captures what each frame actually
+  showed, the validator compares it against the task specification, and a failed check becomes a repair
+  instruction returned to the same LLM step, limited to three attempts with the best state kept. Both
+  loops re-enter the agent at the same point; only ours can see a run that succeeded and is wrong.</figcaption>
+</figure>
+
+<h2>Problem statement</h2>
+<p>ChatVis turns a request into a ParaView Python script and re-prompts the model whenever that script
+raises an error [1, 2], so its repair loop reacts only to crashes. But a script can run cleanly and still
+fail the request &mdash; exporting fewer frames than asked for, colouring by the wrong variable, or
+letting the colour range rescale so that one colour means different values in different frames. Nothing
+reaches standard error, so ChatVis reports success.</p>
+<p>We add a module that checks the stated <em>requirements</em> of a time-series request &mdash; temporal
+coverage, displayed quantity, colour policy and image size &mdash; and turns a failed check into a
+specific instruction for the agent. We test whether such silent failures occur rather than assuming it,
+and compare against an explicit-prompt control so that no gain can be credited to wording alone.
+SciVisAgentBench [5], the closest related work, scores final images and never returns its verdict to the
+agent; we instrument the run instead, and use the verdict to drive repair.</p>
+
+<h2>Work completed</h2>
+<ul>
+<li>Reproduced the published baseline on the <span class="tt">time-varying</span> case (3 of 4 statistics
+match exactly) and fixed four defects that stopped the agent running on Windows.</li>
+<li>Built the data pipeline: ParaView [6] has no AmiraMesh reader, so we wrote a converter producing
+<span class="tt">.vti</span> files plus a <span class="tt">.pvd</span> series for the 14 time steps the
+tasks use [3, 4].</li>
+<li>Specified 12 tasks as a 3 &times; 2 &times; 2 design (time selection &times; quantity &times; colour
+policy), with a constant slice, camera and image size, and colour ranges computed from the data.</li>
+<li><strong>Export recorder</strong> &mdash; runs the generated script unmodified and logs, for every
+saved image, the time, coloured array, colour-map range, data range and resolution.</li>
+<li><strong>Deterministic validator</strong> &mdash; checks coverage, variable, colour and size. The
+displayed quantity is identified from its data range, not from array names.</li>
+<li><strong>Feedback generator and repair loop</strong> (condition C) &mdash; each failed check becomes a
+message giving the requirement, the observation, the fix and the restated request; three attempts, best
+state kept, so a repair cannot make a run worse.</li>
+<li>Built a fault injector (6 fault classes) and three model-free harnesses: validator accuracy,
+robustness, and feedback-message coverage.</li>
+<li>Found that none of the agent's 124 retrieval operations opens a data file or time series, and added
+five generic ParaView operations used identically by all conditions.</li>
+<li>Ran the full study &mdash; 12 tasks &times; 3 repeats &times; 3 conditions = <strong>108 runs</strong>
+on <span class="tt">llama3.3:70b</span>, plus a 36-run <span class="tt">B-short</span> control at the same
+three repeats &mdash; with every table and figure generated from the run data.</li>
+<li>Ran a <strong>human audit</strong>: 25 runs judged from contact sheets by two readers, independently
+of the validator.</li>
+</ul>
+
+<h2>Results and evaluation</h2>
+<p>Same model, retrieval library and ParaView version throughout. <strong>A</strong> is ChatVis as
+published, <strong>B</strong> adds the requirements to the prompt, and <strong>C</strong> adds our module
+with a prompt byte-identical to A &mdash; so any A&ndash;C difference is the module, not the wording.</p>
+
+<table>
+<thead><tr><th></th><th>A base.</th><th>B expl.</th><th>C check.</th></tr></thead>
+<tbody>
+<tr><td>Executed without error</td><td>35/36 (97%)</td><td>23/36 (64%)</td><td>33/36 (92%)</td></tr>
+<tr><td><strong>Ran cleanly yet failed a requirement</strong></td><td><strong>26/36 (72%)</strong></td><td>23/36 (64%)</td><td><strong>15/36 (42%)</strong></td></tr>
+<tr><td>Satisfied every requirement</td><td>9/36 (25%)</td><td>0/36 (0%)</td><td><strong>18/36 (50%)</strong></td></tr>
+<tr><td>Model calls / seconds (mean)</td><td>1.5 / 82</td><td>2.5 / 283</td><td>3.4 / 203</td></tr>
+</tbody>
+</table>
+
+<p><strong>The silent failures are real.</strong> 26 of 36 baseline runs exited with status 0, reported
+success, and did not satisfy the request &mdash; exactly the failures no existing mechanism detects.</p>
+<p><strong>What the module adds.</strong> Of condition C's 18 successes, 9 were correct on the first
+generation and <strong>9 were repaired into compliance</strong>, so the module doubles the rate at roughly
+2.3&times; the model calls. Pairing runs by task and repeat, C satisfied 13 that A failed and failed 4 that
+A satisfied (exact McNemar, two-sided <em>p</em> = 0.049) &mdash; a real margin, but not an overwhelming
+one. Those 4 regressions are the failure mode the keep-best guard limits without removing, most visibly
+task12 (A 3/3, C 1/3). Failures drop in every class rather than moving between them (A: coverage 14,
+variable 27, colour 10, size 12 &rarr; C: 9, 18, 6, 9).</p>
+<p><strong>Validator accuracy</strong> (78 runs, no model involved). 100% detection of injected faults, no
+false alarms, and the failure attributed to the right check in 66 of 66 cases; every repair message
+carried all four properties it claims (66/66).</p>
+<p><strong>Robustness, and the blind spots.</strong> Colour errors of 1% of range or more are always
+caught; 0.2&ndash;0.5% errors only half the time. A displaced slice, a reversed camera and a substituted
+colour map are <em>never</em> caught &mdash; we check neither geometry nor colour-map choice. Correct
+scripts written in other legitimate styles raise no false alarms.</p>
+<p><strong>Human audit.</strong> The two readers agreed with each other on every run both scored, and with
+the validator on 95% and 91%. After adjudication the validator is right on <strong>24 of 25 runs</strong>,
+so C's 18/36 becomes 17/36. One run a reader passed was correctly failed: the Gradient filter had been
+applied to the slice, not the volume &mdash; it looked right and was wrong.</p>
+<p><strong>Asking for it in the prompt does not work.</strong> Condition B satisfied 0 of 36 and executed
+worse than the baseline: the longer prompt pushed the model into copying snippet-library examples verbatim
+(10 scripts; none in A or C). The <span class="tt">B-short</span> control states the same requirements in
+one line and, at equal sample size, is indistinguishable from the baseline (10/36 satisfied against 9/36;
+134 screenshots in both), so the cause is prompt <em>bulk</em>, not the requirements. C attaches them to
+the verdict instead, at no prompt cost.</p>
+<p><strong>Limitations.</strong> One dataset and one task family; a local open-weight model, since a
+20-request-per-day free quota ruled out a GPT-class one; and a three-attempt budget, so the 50% reflects
+that budget as much as the method.</p>
+
+<h2>Discussion</h2>
+<p><strong>Most difficult feature.</strong> Determining what a script <em>actually displayed</em>. The
+script is arbitrary code, so the only reliable evidence is ParaView's state at the instant each image is
+written. The quantity cannot be read from the array's name, since different pipelines produce identically
+named arrays, so we identify it numerically from its data range. An early recorder inspected a vector
+component instead of its magnitude and reported correct scripts as wrong &mdash; which is why we validated
+the validator before trusting any agent result.</p>
+<p><strong>Most exciting feature.</strong> The repair message. A verdict is not actionable; telling a model
+&ldquo;the output is wrong&rdquo; achieves little. Each failed check becomes the requirement, the observed
+behaviour and the concrete correction &mdash; that times 0, 1, 2, 3 were used where 0, 1, 2, 3, 4 were
+required, and that steps must be chosen by time value, not position. Turning a measurement into an
+instruction the agent can act on is the substance of the contribution.</p>
+
+<h2>Responsibilities of individual team members</h2>
+<p><strong>Rochit Chandrakar</strong> &mdash; task design and the 12 specifications; export recorder;
+repair feedback messages; fault injector and the validator-accuracy evaluation; feedback-coverage
+evaluation; results analysis; report; audit reader 1.</p>
+<p><strong>Urvashi Bansal</strong> &mdash; ChatVis reproduction and cross-platform fixes; compute
+environment and model serving; dataset acquisition and AmiraMesh conversion; reference colour ranges;
+validator checks and tolerances; the repair loop and its keep-best guard; robustness evaluation;
+experiment execution; presentation; audit reader 2.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>T. Peterka, S. Mahadevan et al., &ldquo;ChatVis: Large Language Model Agent for Generating Scientific
+Visualizations,&rdquo; arXiv:2507.23096, 2025. arxiv.org/abs/2507.23096</li>
+<li>ChatVis agent and benchmark code. github.com/tpeterka/ChatVis</li>
+<li>S. Camarri, M.-V. Salvetti, M. Buffoni and A. Iollo, &ldquo;Simulation of the three-dimensional flow
+around a square cylinder between parallel walls at moderate Reynolds numbers,&rdquo; XVII Congresso di
+Meccanica Teorica ed Applicata, Firenze, 2005.</li>
+<li>T. Weinkauf, &ldquo;3D Flow Around a Confined Square Cylinder&rdquo; (uniformly resampled dataset).
+csc.kth.se/~weinkauf/notes/squarecylinder.html</li>
+<li>K. Ai, H. Miao, K. Tang et al., &ldquo;SciVisAgentBench: A Benchmark for Evaluating Scientific Data
+Analysis and Visualization Agents,&rdquo; arXiv:2603.29139, IEEE VIS 2026. scivisagentbench.github.io</li>
+<li>J. Ahrens, B. Geveci and C. Law, &ldquo;ParaView: An End-User Tool for Large Data
+Visualization,&rdquo; The Visualization Handbook, Elsevier, 2005.</li>
+</ol>
+
+<div class="foot">Validation and Repair of Time-Series Visualizations in ChatVis &middot; Rochit Chandrakar and Urvashi Bansal</div>
+
+</div>
+</body></html>

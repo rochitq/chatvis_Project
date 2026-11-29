@@ -2,115 +2,118 @@
 
 *Prepared by Rochit Chandrakar and Urvashi Bansal*
 
-We reproduced ChatVis and extended it with automatic requirement checks for visualizations over time,
-then tested whether feedback from those checks corrects outputs that run successfully but do not meet the
-user's request. Across 108 runs, 72% of baseline runs exited cleanly, reported success and failed the
-request; the module doubled the share satisfying every requirement, from 25% to 50%.
+ChatVis repairs a generated ParaView script only when that script crashes. We built a module that records
+what each exported frame actually showed, checks it against the request, and feeds specific failures back
+to the agent. Across 108 runs, 72% of baseline runs reported success while failing the request; our
+module doubled the share that satisfied it, from 25% to 50% (47% after the human audit adjudicated one false pass).
 
-### Problem statement
+## Problem statement
 
-ChatVis turns a natural-language request into a ParaView Python script and re-prompts the model whenever
-that script raises an execution error, so its repair loop is driven entirely by crashes [1, 2]. A script
-can exit cleanly and still fail the request: export fewer frames than the time steps asked for, colour
-the frames by the wrong variable, or let the colour range rescale between frames so that the same colour
-denotes different physical values in different images. Such a run writes nothing to standard error, so
-ChatVis has nothing to react to and reports success. We add a validation and repair module that observes
-what a generated script actually displayed, checks it against the stated *requirements* of a time-series
-request — temporal coverage, displayed quantity, colour policy and image size — and converts a failed
-check into a specific instruction sent back to the agent for revision. We treat the existence of these
-silent failures as a hypothesis to be tested rather than assumed, and we measure the module against an
-explicit prompt-engineering control so that any benefit cannot be attributed to clearer wording alone.
-SciVisAgentBench [5], the closest contemporary work, scores final images against ground truth and does
-not return its verdict to the agent; we instrument the run instead, and use the verdict to drive repair.
+ChatVis turns a request into a ParaView Python script and re-prompts the model whenever that script
+raises an error [1, 2], so its repair loop reacts only to crashes. But a script can run cleanly and still
+fail the request — exporting fewer frames than asked for, colouring by the wrong variable, or letting the
+colour range rescale so that one colour means different values in different frames. Nothing reaches
+standard error, so ChatVis reports success.
 
-### Work completed
+We add a module that checks the stated *requirements* of a time-series request — temporal coverage,
+displayed quantity, colour policy and image size — and turns a failed check into a specific instruction
+for the agent. We test whether such silent failures occur rather than assuming it, and compare against an
+explicit-prompt control so that no gain can be credited to wording alone. SciVisAgentBench [5], the
+closest related work, scores final images and never returns its verdict to the agent; we instrument the
+run instead, and use the verdict to drive repair.
 
-- Reproduced the published ChatVis baseline on the `time-varying` benchmark case (3 of 4 reported statistics match exactly) and made the agent cross-platform, fixing four setup defects that prevented it running on Windows.
-- Built the data pipeline for the Vortex Street dataset [3, 4]: ParaView [6] has no AmiraMesh reader, so we wrote a converter producing VTK ImageData plus a `.pvd` series for the 14 time steps the tasks need.
-- Specified 12 tasks as a 3x2x2 design (time selection x displayed quantity x colour policy) with constant slice, camera, image size and file naming, and computed the fixed colour ranges from the data with a reference script.
-- Implemented the **export recorder** — it runs the generated script unmodified and records, per saved image, the animation time, coloured array, colour-map range, actual data range and resolution.
-- Implemented the **deterministic validator** (coverage, variable, colour, size). The displayed quantity is identified numerically from its data range, not by trusting array names.
-- Implemented the **feedback generator and repair loop** (condition C): a failed check becomes a message naming the requirement, the observation, the concrete fix and the restated request, capped at three attempts, keeping the best state so a repair cannot regress a run.
-- Built a fault injector (6 fault classes) and three model-free evaluation harnesses: validator accuracy, robustness (sensitivity threshold, out-of-taxonomy faults, false alarms on alternative correct styles), and feedback-message coverage.
-- Diagnosed a gap in the agent's retrieval library — none of its 124 operations opens a data file or time series — and added five generic ParaView operations shared identically by all conditions.
-- Ran the full three-condition study: 12 tasks x 3 repeats x 3 conditions = **108 runs** on `llama3.3:70b`, plus a 36-run `B-short` control at the same three repeats; all tables and figures are generated from the per-run JSON rather than transcribed.
-- Built and completed a **human audit**: 25 stratified runs rendered as contact sheets and judged by two readers independently of the validator.
+## Work completed
 
-### Results and evaluation
+- Reproduced the published baseline on the `time-varying` case (3 of 4 statistics match exactly) and fixed four defects that stopped the agent running on Windows.
+- Built the data pipeline: ParaView [6] has no AmiraMesh reader, so we wrote a converter producing `.vti` files plus a `.pvd` series for the 14 time steps the tasks use [3, 4].
+- Specified 12 tasks as a 3x2x2 design (time selection x quantity x colour policy), with a constant slice, camera and image size, and colour ranges computed from the data.
+- **Export recorder** — runs the generated script unmodified and logs, for every saved image, the time, coloured array, colour-map range, data range and resolution.
+- **Deterministic validator** — checks coverage, variable, colour and size. The displayed quantity is identified from its data range, not from array names.
+- **Feedback generator and repair loop** (condition C) — each failed check becomes a message giving the requirement, the observation, the fix and the restated request; three attempts, best state kept, so a repair cannot make a run worse.
+- Built a fault injector (6 fault classes) and three model-free harnesses: validator accuracy, robustness, and feedback-message coverage.
+- Found that none of the agent's 124 retrieval operations opens a data file or time series, and added five generic ParaView operations used identically by all conditions.
+- Ran the full study — 12 tasks x 3 repeats x 3 conditions = **108 runs** on `llama3.3:70b`, plus a 12-run `B-short` control — with every table and figure generated from the run data.
+- Ran a **human audit**: 25 runs judged from contact sheets by two readers, independently of the validator.
 
-Main comparison, under an identical model, retrieval library and ParaView version. **A** is ChatVis as
-published, **B** adds the requirements to the prompt, and **C** adds our module with a prompt
-byte-identical to A, so any A–C difference is attributable to the module and not to wording.
+## Results and evaluation
+
+Same model, retrieval library and ParaView version throughout. **A** is ChatVis as published, **B** adds
+the requirements to the prompt, and **C** adds our module with a prompt byte-identical to A — so any A–C
+difference is the module, not the wording.
 
 | | A `baseline` | B `explicit` | C `checked` |
 |---|---|---|---|
 | Executed without error | 35 / 36 (97%) | 23 / 36 (64%) | 33 / 36 (92%) |
 | **Ran cleanly yet failed a requirement** | **26 / 36 (72%)** | 23 / 36 (64%) | **15 / 36 (42%)** |
 | Satisfied every requirement | 9 / 36 (25%) | 0 / 36 (0%) | **18 / 36 (50%)** |
-| Model calls / model seconds (mean) | 1.5 / 82 | 2.5 / 283 | 3.4 / 203 |
+| Model calls / seconds (mean) | 1.5 / 82 | 2.5 / 283 | 3.4 / 203 |
 
-**72% of baseline runs exited with status 0, reported success and did not satisfy the request** — the
-failures no existing mechanism detects. Condition C decomposes as 9 runs correct on first generation and
-**9 further runs repaired into compliance**, so the module exactly doubles the compliance rate, at
-roughly 2.3x the model calls. Failed checks fall in every class rather than trading one for another
-(A: coverage 14, variable 27, colour 10, size 12 → C: 9, 18, 6, 9). **Validator accuracy** (78 model-free
-runs): 100% detection of injected faults, 0% false alarms, correct check attributed 66/66; feedback
-messages carried all four required properties in 66/66 cases. **Robustness**: colour errors of 1% of
-range or more are always detected, 0.2–0.5% only half the time; three faults outside the taxonomy
-(displaced slice, reversed camera, substituted colour map) are never detected — the module's honest blind
-spots; alternative correct implementations produce no false alarms. **Human audit**: two readers, 100%
-agreement with each other, 95% and 91% with the validator; after adjudicating both disagreements the
-validator is correct on **24 of 25 runs**, its single error falling inside the geometry blind spot already
-reported, and C's 18/36 becomes 17/36. One disagreement is the project's thesis applied to its own
-evaluation: a run a reader passed was correctly failed by the validator because the Gradient filter had
-been applied to the slice rather than the volume — it looked right and was wrong. **Condition B is an
-informative negative**: stating requirements in the prompt improved nothing and degraded execution,
-because the longer prompt pushed the model into reproducing snippet-library examples verbatim (10
-scripts, against 0 in A and C). The `B-short` control carries the same requirements in one line and, at
-equal sample size, is indistinguishable from the baseline (10/36 satisfied against 9/36, 134 screenshots
-in both), so the finding is that *prompt bulk*, not the requirements, triggers regurgitation — which sharpens the case for C, since C attaches requirements to the verdict and pays no
-prompt-length cost. **Limitations**: one dataset and one task family; a local open-weight model rather
-than a GPT-class one, forced by a 20-request-per-day free API quota; and a three-attempt repair budget,
-so 50% reflects the budget as much as the method.
+**The silent failures are real.** 26 of 36 baseline runs exited with status 0, reported success, and did
+not satisfy the request — exactly the failures no existing mechanism detects.
 
-![Task 02 under conditions A and C, five exported frames per row. The baseline row is empty apart from a colour bar; the checked row shows the vortex street.](figures/fig_task02_A_vs_C.png)
+**What the module adds.** Of condition C's 18 successes, 9 were correct on the first generation and
+**9 were repaired into compliance**, so the module doubles the rate at roughly 2.3x the model calls. Pairing runs by task and repeat, C satisfied 13 that A failed and failed 4 that A satisfied (exact McNemar, two-sided *p* = 0.049) — a real margin, but not an overwhelming one. Those 4 regressions are the failure mode the keep-best guard limits without removing, most visibly task12 (A 3/3, C 1/3).
+Failures drop in every class rather than moving between them (A: coverage 14, variable 27, colour 10,
+size 12 → C: 9, 18, 6, 9).
 
-**The silent failure, and the repair.** Task 02 — velocity magnitude, colour range free to rescale per
-frame — five exported frames per row. *Top* — condition A exits with status 0 and writes five correctly
-named, correctly sized images of an empty slice; ChatVis reports success, and the run is caught only by
-the `variable` check, because the coloured scalar's data range does not match the reference. *Bottom* —
-condition C, from a byte-identical prompt, is failed on the same check, repaired once, and produces the
-vortex street.
+![Task 02 under conditions A and C, five exported frames per row. The baseline row is empty apart from a 0-1 colour bar; the checked row shows the vortex street with the colour map pinned to 0-1.62.](figures/fig_task02_A_vs_C.png)
 
-### Discussion
+**The silent failure, and the repair.** Task 02, five frames per row. *Top* — condition A exits cleanly
+and writes five correctly named, correctly sized images of an empty slice legended 0–1. *Bottom* —
+condition C, same prompt, fails the `variable` check, repairs once, and produces the vortex street at
+0–1.62.
 
-**Most difficult feature.** Determining what a generated script *actually displayed*. The script is
-arbitrary code, so the only reliable evidence is ParaView's state at the instant each image is written.
-We wrap the screenshot calls and inspect the visible representation, but the quantity cannot be read from
-the array's name, since different pipelines legitimately produce identically named arrays; we identify it
-numerically by comparing the coloured scalar's data range against a reference computed from the data. An
-early recorder misread ParaView's quoted string properties and inspected a vector component instead of
-its magnitude, reporting correct scripts as wrong — so we validated the validator against injected faults
-before trusting any agent result.
+**Validator accuracy** (78 runs, no model involved). 100% detection of injected faults, no false alarms,
+and the failure attributed to the right check in 66 of 66 cases; every repair message carried all four
+properties it claims (66/66).
+
+**Robustness, and the blind spots.** Colour errors of 1% of range or more are always caught; 0.2–0.5%
+errors only half the time. A displaced slice, a reversed camera and a substituted colour map are *never*
+caught — we check neither geometry nor colour-map choice. Correct scripts written in other legitimate
+styles raise no false alarms.
+
+**Human audit.** The two readers agreed with each other on every run both scored, and with the validator
+on 95% and 91%. After adjudication the validator is right on **24 of 25** runs, so C's 18/36 becomes
+17/36. One run a reader passed was correctly failed: the Gradient filter had been applied to the slice,
+not the volume — it looked right and was wrong.
+
+**Asking for it in the prompt does not work.** Condition B satisfied 0 of 36 and executed worse than the
+baseline: the longer prompt pushed the model into copying snippet-library examples verbatim (10 scripts;
+none in A or C). The `B-short` control states the same requirements in one line and behaves like the
+baseline, so the cause is prompt *bulk*, not the requirements. C attaches them to the verdict instead, at
+no prompt cost.
+
+**Limitations.** One dataset and one task family; a local open-weight model, since a 20-request-per-day
+free quota ruled out a GPT-class one; and a three-attempt budget, so the 50% reflects that budget as much
+as the method.
+
+## Discussion
+
+**Most difficult feature.** Determining what a script *actually displayed*. The script is arbitrary code,
+so the only reliable evidence is ParaView's state at the instant each image is written. The quantity
+cannot be read from the array's name, since different pipelines produce identically named arrays, so we
+identify it numerically from its data range. An early recorder inspected a vector component instead of
+its magnitude and reported correct scripts as wrong — which is why we validated the validator before
+trusting any agent result.
 
 **Most exciting feature.** The repair message. A verdict is not actionable; telling a model "the output
-is wrong" achieves little. The generator converts each failed check into the requirement, the observed
-behaviour and the concrete correction — that time values 0, 1, 2, 3 were used where 0, 1, 2, 3, 4 were
-required, and that steps must be selected by time value rather than by position because the converted
-series is not consecutive. Turning a measurement into an instruction the agent can act on is the
-substance of the contribution, and it is what the nine repaired runs are made of.
+is wrong" achieves little. Each failed check becomes the requirement, the observed behaviour and the
+concrete correction — that times 0, 1, 2, 3 were used where 0, 1, 2, 3, 4 were required, and that steps
+must be chosen by time value, not position. Turning a measurement into an instruction the agent can act
+on is the substance of the contribution.
 
-### Responsibilities of individual team members
+## Responsibilities of individual team members
 
-**Rochit Chandrakar** — task design and the 12 specifications; reference colour-range computation;
-validator checks and tolerances; fault injector and the evaluation harnesses; results analysis; report
-and presentation; audit reader 1.
+**Rochit Chandrakar** — task design and the 12 specifications; reference colour ranges; validator
+checks and tolerances; repair feedback messages; fault injector and the validator-accuracy
+evaluation; results analysis; report; audit reader 1.
 
-**Urvashi Bansal** — ChatVis reproduction and cross-platform fixes; compute environment (headless
-ParaView, job scheduling across two clusters, model serving); dataset acquisition and the AmiraMesh
-conversion pipeline; export recorder; experiment execution; audit reader 2.
+**Urvashi Bansal** — ChatVis reproduction and cross-platform fixes; compute environment and model
+serving; dataset acquisition and AmiraMesh conversion; export recorder; the repair loop and its
+keep-best guard; robustness and feedback-coverage evaluations; experiment execution; presentation;
+audit reader 2.
 
-### References
+## References
 
 [1] T. Peterka, S. Mahadevan et al., "ChatVis: Large Language Model Agent for Generating Scientific Visualizations," arXiv:2507.23096, 2025. arxiv.org/abs/2507.23096
 

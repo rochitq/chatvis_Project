@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" width="1240" height="540" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b5394"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bx   { fill:#f4f4f2; stroke:#333; stroke-width:1.4; }
+    .bxd  { fill:#eaf2fb; stroke:#0b5394; stroke-width:1.6; stroke-dasharray:6 4; }
+    .t    { font-size:13px; fill:#111; text-anchor:middle; }
+    .ts   { font-size:10.5px; fill:#444; text-anchor:middle; }
+    .tsd  { font-size:10.5px; fill:#0b5394; text-anchor:middle; }
+    .ln   { stroke:#333; stroke-width:1.4; fill:none; marker-end:url(#ah); }
+    .lnd  { stroke:#0b5394; stroke-width:1.6; fill:none; stroke-dasharray:6 4; marker-end:url(#ahd); }
+    .lbl  { font-size:10.5px; fill:#555; text-anchor:middle; }
+    .lbld { font-size:10.5px; fill:#0b5394; text-anchor:middle; font-weight:600; }
+  </style>
+
+  <!-- ===== retrieval ingestion (ChatVis) ===== -->
+  <rect class="bx" x="345" y="28"  width="210" height="40" rx="3"/>
+  <text class="t"  x="450" y="53">ParaView code + docs</text>
+  <rect class="bx" x="345" y="84"  width="210" height="40" rx="3"/>
+  <text class="t"  x="450" y="109">Embeddings &#8594; FAISS vector DB</text>
+  <path class="ln" d="M 450 68 L 450 82"/>
+  <path class="ln" d="M 450 124 L 450 158"/>
+
+  <!-- ===== main pipeline (ChatVis as published) ===== -->
+  <rect class="bx" x="20"  y="160" width="120" height="56" rx="3"/>
+  <text class="t"  x="80"  y="193">User prompt</text>
+
+  <rect class="bx" x="176" y="160" width="168" height="56" rx="3"/>
+  <text class="t"  x="260" y="185">LLM decomposes</text>
+  <text class="t"  x="260" y="202">into operations</text>
+
+  <rect class="bx" x="380" y="160" width="140" height="56" rx="3"/>
+  <text class="t"  x="450" y="185">Retrieve context</text>
+  <text class="t"  x="450" y="202">(RAG)</text>
+
+  <rect class="bx" x="556" y="160" width="176" height="56" rx="3"/>
+  <text class="t"  x="644" y="185">LLM generates</text>
+  <text class="t"  x="644" y="202">ParaView script</text>
+
+  <rect class="bx" x="768" y="160" width="152" height="56" rx="3"/>
+  <text class="t"  x="844" y="185">Execute</text>
+  <text class="t"  x="844" y="202">(pvpython)</text>
+
+  <rect class="bx" x="956" y="160" width="150" height="56" rx="3"/>
+  <text class="t"  x="1031" y="185">Images</text>
+  <text class="t"  x="1031" y="202">on disk</text>
+
+  <path class="ln" d="M 140 188 L 174 188"/>
+  <path class="ln" d="M 344 188 L 378 188"/>
+  <path class="ln" d="M 520 188 L 554 188"/>
+  <path class="ln" d="M 732 188 L 766 188"/>
+  <path class="ln" d="M 920 188 L 954 188"/>
+
+  <!-- error-repair loop (ChatVis) -->
+  <path class="ln" d="M 844 158 L 844 140 L 644 140 L 644 156"/>
+  <text class="lbl" x="744" y="133">execution error on stderr &#8594; re-prompt (up to 5 attempts)</text>
+
+  <!-- ===== our additions (dashed) ===== -->
+  <path class="lnd" d="M 844 218 L 844 254"/>
+
+  <rect class="bxd" x="840" y="256" width="236" height="56" rx="3"/>
+  <text class="t"   x="958" y="279">Export recorder</text>
+  <text class="ts"  x="958" y="297">time · array · colour range · data range · size</text>
+
+  <rect class="bxd" x="520" y="256" width="272" height="56" rx="3"/>
+  <text class="t"   x="656" y="279">Deterministic validator</text>
+  <text class="ts"  x="656" y="297">coverage · variable · colour · size</text>
+
+  <rect class="bxd" x="140" y="256" width="320" height="56" rx="3"/>
+  <text class="t"   x="300" y="279">Feedback generator</text>
+  <text class="ts"  x="300" y="297">requirement + observation + fix + restated request</text>
+
+  <path class="lnd" d="M 838 284 L 794 284"/>
+  <path class="lnd" d="M 518 284 L 462 284"/>
+  <text class="lbld" x="490" y="275">fails</text>
+
+  <!-- task specification feeds the validator -->
+  <rect class="bxd" x="840" y="372" width="236" height="56" rx="3"/>
+  <text class="t"   x="958" y="395">Task specification</text>
+  <text class="ts"  x="958" y="413">required times, quantity, colour policy, size</text>
+  <path class="lnd" d="M 838 400 L 700 400 L 700 314"/>
+
+  <!-- validation repair returns to the LLM -->
+  <path class="lnd" d="M 300 254 L 300 242 L 644 242 L 644 218"/>
+  <text class="lbld" x="440" y="236">repair instruction &#8594; up to 3 attempts, best state kept</text>
+
+  <!-- accepted path -->
+  <path class="lnd" d="M 600 314 L 600 470 L 1160 470 L 1160 188 L 1108 188"/>
+  <text class="lbld" x="880" y="463">all checks pass &#8594; run accepted</text>
+
+  <!-- ===== legend ===== -->
+  <line x1="40" y1="500" x2="90" y2="500" stroke="#333" stroke-width="1.4"/>
+  <text x="100" y="504" font-size="12" fill="#111">ChatVis as published — repair driven only by errors on stderr</text>
+  <line x1="40" y1="522" x2="90" y2="522" stroke="#0b5394" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="100" y="526" font-size="12" fill="#0b5394">Our addition — repair driven by what the run actually displayed</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b5394"/>
+    </marker>
+  </defs>
+  <style>
+    .bx  { fill:#f4f4f2; stroke:#333; stroke-width:1.6; }
+    .bxd { fill:#eaf2fb; stroke:#0b5394; stroke-width:1.8; stroke-dasharray:7 4; }
+    .t   { font-size:17px; fill:#111; text-anchor:middle; }
+    .ts  { font-size:13px; fill:#444; text-anchor:middle; }
+    .ln  { stroke:#333; stroke-width:1.6; fill:none; marker-end:url(#a); }
+    .lnd { stroke:#0b5394; stroke-width:1.8; fill:none; stroke-dasharray:7 4; marker-end:url(#b); }
+    .lb  { font-size:13px; fill:#555; text-anchor:middle; }
+    .lbd { font-size:13px; fill:#0b5394; text-anchor:middle; font-weight:600; }
+  </style>
+
+  <!-- main pipeline: ChatVis as published -->
+  <rect class="bx" x="16"  y="116" width="140" height="54" rx="3"/>
+  <text class="t"  x="86"  y="148">User prompt</text>
+
+  <rect class="bx" x="196" y="116" width="186" height="54" rx="3"/>
+  <text class="t"  x="289" y="140">LLM + RAG</text>
+  <text class="ts" x="289" y="158">FAISS snippet library</text>
+
+  <rect class="bx" x="422" y="116" width="160" height="54" rx="3"/>
+  <text class="t"  x="502" y="148">ParaView script</text>
+
+  <rect class="bx" x="622" y="116" width="130" height="54" rx="3"/>
+  <text class="t"  x="687" y="140">Execute</text>
+  <text class="ts" x="687" y="158">pvpython</text>
+
+  <rect class="bx" x="792" y="116" width="150" height="54" rx="3"/>
+  <text class="t"  x="867" y="148">Images</text>
+
+  <path class="ln" d="M 156 143 L 194 143"/>
+  <path class="ln" d="M 382 143 L 420 143"/>
+  <path class="ln" d="M 582 143 L 620 143"/>
+  <path class="ln" d="M 752 143 L 790 143"/>
+
+  <!-- ChatVis error loop -->
+  <path class="ln" d="M 687 114 L 687 86 L 289 86 L 289 112"/>
+  <text class="lb" x="488" y="78">error on standard error &#8594; re-prompt (up to 5 attempts)</text>
+
+  <!-- our additions -->
+  <path class="lnd" d="M 687 172 L 687 226"/>
+
+  <rect class="bxd" x="622" y="228" width="320" height="54" rx="3"/>
+  <text class="t"   x="782" y="252">Export recorder</text>
+  <text class="ts"  x="782" y="270">time · array · colour range · data range · size</text>
+
+  <rect class="bxd" x="352" y="228" width="240" height="54" rx="3"/>
+  <text class="t"   x="472" y="252">Validator</text>
+  <text class="ts"  x="472" y="270">coverage · variable · colour · size</text>
+
+  <rect class="bxd" x="16"  y="228" width="300" height="54" rx="3"/>
+  <text class="t"   x="166" y="252">Repair instruction</text>
+  <text class="ts"  x="166" y="270">requirement + observation + fix</text>
+
+  <path class="lnd" d="M 620 255 L 594 255"/>
+  <path class="lnd" d="M 350 255 L 318 255"/>
+  <text class="lbd" x="334" y="246">fails</text>
+
+  <!-- task specification -->
+  <rect class="bxd" x="622" y="318" width="320" height="50" rx="3"/>
+  <text class="t"   x="782" y="340">Task specification</text>
+  <text class="ts"  x="782" y="357">required times, quantity, colour policy, size</text>
+  <path class="lnd" d="M 620 343 L 472 343 L 472 286"/>
+
+  <!-- return to the agent -->
+  <path class="lnd" d="M 166 226 L 166 198 L 289 198 L 289 174"/>
+  <text class="lbd" x="190" y="190">up to 3 attempts, best kept</text>
+
+  <!-- all checks pass -->
+  <path class="lnd" d="M 400 284 L 400 392 L 975 392 L 975 143 L 946 143"/>
+  <text class="lbd" x="660" y="386">all checks pass &#8594; run accepted</text>
+
+  <!-- legend -->
+  <line x1="16" y1="428" x2="56" y2="428" stroke="#333" stroke-width="1.6"/>
+  <text x="64" y="432" font-size="13.5" fill="#111">ChatVis as published &#8212; repair fires only on a crash</text>
+  <line x1="470" y1="428" x2="510" y2="428" stroke="#0b5394" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text x="518" y="432" font-size="13.5" fill="#0b5394">Our addition &#8212; repair fires on what the run displayed</text>
+</svg>

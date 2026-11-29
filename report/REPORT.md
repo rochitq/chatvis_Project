@@ -226,7 +226,7 @@ unmodified, capable agent silently failed.
 
 Condition C decomposes as: **9 runs satisfied every requirement on the first generation, and 9 further
 runs were repaired into compliance by the validation loop.** The module is therefore responsible for the
-difference between 9 and 18 — it exactly doubles the compliance rate, from 25% to 50%. The remaining 18
+difference between 9 and 18 — it exactly doubles the compliance rate, from 25% to 50%. Pairing runs by task and repeat, condition C satisfied **13 runs that A failed** and **failed 4 that A satisfied** (exact McNemar test on the 17 discordant pairs, two-sided *p* = 0.049). The gain is therefore real but not overwhelming, and the four regressions are the failure mode the keep-best guard limits without eliminating. The remaining 18
 failures are the honest measure of its ceiling: detection does not guarantee that the model can act on
 the instruction.
 
@@ -474,10 +474,11 @@ Turning a measurement into an instruction the agent can act on is the substance 
 
 ## Responsibilities of individual team members
 
-**Rochit Chandrakar** — task design and the 12 specifications; reference colour-range computation;
-validator checks and tolerances; fault injector and the evaluation harnesses; results analysis; report
-and presentation; audit reader 1.
+**Rochit Chandrakar** — task design and the 12 specifications; reference colour ranges; validator
+checks and tolerances; repair feedback messages; fault injector and the validator-accuracy
+evaluation; results analysis; report; audit reader 1.
 
-**Urvashi Bansal** — ChatVis reproduction and cross-platform fixes; compute environment (headless
-ParaView, job scheduling across two clusters, model serving); dataset acquisition and the AmiraMesh
-conversion pipeline; export recorder; experiment execution; audit reader 2.
+**Urvashi Bansal** — ChatVis reproduction and cross-platform fixes; compute environment and model
+serving; dataset acquisition and AmiraMesh conversion; export recorder; the repair loop and its
+keep-best guard; robustness and feedback-coverage evaluations; experiment execution; presentation;
+audit reader 2.
