@@ -24,13 +24,13 @@
   thead th { border-top: .8pt solid #333; border-bottom: .8pt solid #333; font-weight: 700; }
   tbody tr:last-child td { border-bottom: .8pt solid #333; }
   figure { column-span: all; margin: 3pt 0 5pt; break-inside: avoid; }
-  figure img { width: 70%; display: block; margin: 0 auto; }
+  figure img { width: 61%; display: block; margin: 0 auto; }
   figcaption { font-size: 6.2pt; line-height: 1.28; color: #222; margin-top: 3pt;
                text-align: justify; }
   .refs { font-size: 5.7pt; line-height: 1.24; padding-left: 10pt; margin: 0; }
   .refs li { margin-bottom: 1.6pt; }
-  .foot { column-span: all; text-align: center; font-size: 6.2pt; color: #666;
-          margin-top: 6pt; padding-top: 4pt; border-top: .4pt solid #bbb; }
+  .foot { column-span: all; text-align: center; font-size: 5.8pt; color: #666;
+          margin-top: 3pt; padding-top: 2pt; border-top: .4pt solid #bbb; }
 </style></head>
 <body>
 
@@ -62,9 +62,19 @@ reaches standard error, so ChatVis reports success.</p>
 <p>We add a module that checks the stated <em>requirements</em> of a time-series request &mdash; temporal
 coverage, displayed quantity, colour policy and image size &mdash; and turns a failed check into a
 specific instruction for the agent. We test whether such silent failures occur rather than assuming it,
-and compare against an explicit-prompt control so that no gain can be credited to wording alone.
-SciVisAgentBench [5], the closest related work, scores final images and never returns its verdict to the
-agent; we instrument the run instead, and use the verdict to drive repair.</p>
+and compare against an explicit-prompt control so that no gain can be credited to wording alone.</p>
+
+<h2>References to related work</h2>
+<p>[1, 2] are ChatVis itself; [3, 4] the Vortex Street dataset; [6] ParaView. The closest contemporary
+work is SciVisAgentBench [5], which shares an author with ChatVis and uses it as one of its task suites.
+It differs in three ways. It is <em>outcome-based</em>, judging the final image against a ground-truth
+image with a multimodal model and metrics such as PSNR and SSIM; we never compare images, but instrument
+ParaView as each screenshot is written &mdash; which catches a colour range drifting between frames and
+names the requirement that failed. It <em>scores after the fact</em> without returning its verdict to the
+agent, where ours drives a repair loop. And <em>time-varying data</em> is about seven of its hundred-odd
+cases with generic evaluators, where all twelve of our specifications are temporal. We claim no broader
+benchmark &mdash; only requirement-level validation of time-series output, used to repair rather than only
+to score.</p>
 
 <h2>Work completed</h2>
 <ul>
@@ -83,14 +93,16 @@ displayed quantity is identified from its data range, not from array names.</li>
 message giving the requirement, the observation, the fix and the restated request; three attempts, best
 state kept, so a repair cannot make a run worse.</li>
 <li>Built a fault injector (6 fault classes) and three model-free harnesses: validator accuracy,
-robustness, and feedback-message coverage.</li>
+robustness and feedback-message coverage.</li>
 <li>Found that none of the agent's 124 retrieval operations opens a data file or time series, and added
-five generic ParaView operations used identically by all conditions.</li>
-<li>Ran the full study &mdash; 12 tasks &times; 3 repeats &times; 3 conditions = <strong>108 runs</strong>
-on <span class="tt">llama3.3:70b</span>, plus a 36-run <span class="tt">B-short</span> control at the same
-three repeats &mdash; with every table and figure generated from the run data.</li>
+five generic ones, used identically by all conditions.</li>
+<li>Ran the full study: 12 tasks &times; 3 repeats &times; 3 conditions = <strong>108 runs</strong> on
+<span class="tt">llama3.3:70b</span>, plus a 36-run <span class="tt">B-short</span> control.</li>
 <li>Ran a <strong>human audit</strong>: 25 runs judged from contact sheets by two readers, independently
 of the validator.</li>
+<li>Published the code, the per-run records for all 108 runs, the generated tables and a full
+experimental record (<span class="tt">EXPERIMENT_LOG.md</span>) at
+<span class="tt">github.com/rochitq/chatvis_Project</span>; every number here comes from that data.</li>
 </ul>
 
 <h2>Results and evaluation</h2>
@@ -159,13 +171,6 @@ evaluation; results analysis; report; audit reader 1.</p>
 environment and model serving; dataset acquisition and AmiraMesh conversion; reference colour ranges;
 validator checks and tolerances; the repair loop and its keep-best guard; robustness evaluation;
 experiment execution; presentation; audit reader 2.</p>
-
-<h2>Supporting material</h2>
-<p>Code, the per-run records for all 108 runs, every generated table, and a full experimental record
-(<span class="tt">EXPERIMENT_LOG.md</span> &mdash; every configuration tried and rejected, the 12 task
-specifications, and the exact requirement each run is judged against) are at
-<span class="tt">github.com/rochitq/chatvis_Project</span>. Every table and figure here is generated
-from that data rather than transcribed.</p>
 
 <h2>References</h2>
 <ol class="refs">
